@@ -5,7 +5,6 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { ScrollSync } from "./ScrollSync";
 import { Hero } from "./Hero";
 import { WorkList } from "./WorkList";
-import { ServicesSection } from "./ServicesSection";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
 
@@ -41,7 +40,6 @@ export function OnePage({ locale, active }: { locale: Locale; active: SectionId 
               {t.sections[s.id].heading}
             </Heading>
             {s.id === "work" && <WorkList locale={locale} />}
-            {s.id === "services" && <ServicesSection locale={locale} />}
             {s.id === "about" && <AboutSection locale={locale} />}
             {s.id === "contact" && <ContactSection locale={locale} />}
             {/* TODO: секция «Видео» */}

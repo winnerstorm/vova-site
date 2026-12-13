@@ -468,7 +468,6 @@ img, video, iframe, svg {
   line-height: 1.5;
 }
 .works,
-.services,
 .about,
 .contact {
   display: grid;
@@ -541,14 +540,6 @@ img, video, iframe, svg {
   flex: none;
   color: var(--muted);
   white-space: nowrap;
-}
-.services__extra {
-  display: grid;
-  gap: 32px;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-}
-.services__extra .card__title {
-  margin-bottom: 12px;
 }
 .steps {
   margin: 0;

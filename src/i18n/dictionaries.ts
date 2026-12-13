@@ -38,23 +38,6 @@ export type Dictionary = {
   /** Тексты содержимого секций */
   content: {
     work: { lead: string; groups: { artists: string; picture: string } };
-    services: {
-      vocal: {
-        title: string;
-        lead: string;
-        price: string;
-        rows: { name: string; note?: string }[];
-        foot: string;
-      };
-      film: {
-        title: string;
-        lead: string;
-        rows: { name: string; price: string }[];
-        foot: string;
-      };
-      how: { title: string; steps: string[] };
-      get: { title: string; items: string[] };
-    };
     about: { paragraphs: string[]; facts: { big: string; text: string }[] };
     contact: { lead: string; copy: string; copied: string; instagram: string; meta: string };
   };
@@ -140,14 +123,6 @@ const ru: Dictionary = {
       description: "Видео из студии: процесс создания треков, разборы продакшна, вокальные сессии.",
       keywords: ["студия звукозаписи видео", "разбор продакшна", "making of"],
     },
-    services: {
-      label: "Услуги",
-      heading: "Услуги",
-      title: "Услуги: вокальный продакшн, сведение, музыка к картинке",
-      description:
-        "Запись, правка и тюнинг вокала, дизайн вокала, сведение и мастеринг, продакшн по демо. Оригинальная музыка для кино и игр. Цены и как мы работаем.",
-      keywords: ["заказать запись вокала", "заказать сведение", "заказать музыку для игры", "музыка для короткого метра"],
-    },
     about: {
       label: "Обо мне",
       heading: "Обо мне",
@@ -168,52 +143,6 @@ const ru: Dictionary = {
     work: {
       lead: "Записи и live-сессии, которые я записывал, продюсировал, сводил и где играл сам, и музыка к картинке. У каждого проекта своя страница — её можно отправить ссылкой.",
       groups: { artists: "Для артистов", picture: "К картинке" },
-    },
-    services: {
-      vocal: {
-        title: "Вокальный продакшн",
-        lead: "Моя самая сильная сторона. Записываю, правлю и собираю дизайн вокала — и помогаю найти дубль, в котором голос по-настоящему раскрывается.",
-        price: "По запросу",
-        rows: [
-          { name: "Запись вокала", note: "Запись и работа с вами над подачей" },
-          { name: "Правка и тюнинг вокала", note: "Склейка дублей, тайминг, высота" },
-          { name: "Дизайн вокала", note: "Даблы, гармонии, эдлибы, эффекты" },
-          { name: "Сведение и мастеринг" },
-          { name: "Продакшн по вашему демо" },
-          { name: "Сессионные фортепиано или гитара" },
-        ],
-        foot: "Пришлите демо или стемы — назову цену после прослушивания.",
-      },
-      film: {
-        title: "Для кино и игр",
-        lead: "Оригинальная музыка под картинку или геймплей. Сдаю чистые WAV-лупы, стемы и кьюшки — без привязки к движку, команда сама встраивает их в игру.",
-        rows: [
-          { name: "Оригинальная музыка", price: "от $150 / мин" },
-          { name: "Звуковые эффекты и UI-звуки", price: "от $20 / звук" },
-          { name: "Пакет для питча или трейлера (3–4 лупа + 10 SFX)", price: "от $450" },
-          { name: "Короткий метр, только музыка", price: "от $400" },
-          { name: "Короткий метр, музыка + саунд-дизайн", price: "от $800" },
-        ],
-        foot: "Лицензия или передача прав — на ваш выбор. Лицензия дешевле и подходит для небольших бюджетов.",
-      },
-      how: {
-        title: "Как работаем",
-        steps: [
-          "Вы присылаете референсы, хронометраж, дедлайн и монтаж или билд.",
-          "Делаю короткий платный эскиз одной сцены или части песни.",
-          "50% предоплата, 50% при сдаче.",
-          "Правки, затем финальные файлы и стемы.",
-        ],
-      },
-      get: {
-        title: "Что вы получаете",
-        items: [
-          "WAV 48 кГц / 24 бит и MP3 для прослушивания",
-          "Бесшовные лупы, проверенные перед сдачей",
-          "Стемы по запросу",
-          "Без генеративного ИИ — каждая нота сыграна или написана руками",
-        ],
-      },
     },
     about: {
       paragraphs: [
@@ -316,19 +245,6 @@ const en: Dictionary = {
       description: "Studio videos: how tracks are made, production breakdowns, vocal sessions.",
       keywords: ["studio session", "production breakdown", "making of"],
     },
-    services: {
-      label: "Services",
-      heading: "Services",
-      title: "Services: Vocal Production, Mixing, Music for Picture",
-      description:
-        "Vocal recording, editing and tuning, vocal design, mixing and mastering, production from your demo. Original music for film and games. Prices and how we work.",
-      keywords: [
-        "hire a vocal producer",
-        "vocal mixing service",
-        "game music composer for hire",
-        "short film composer",
-      ],
-    },
     about: {
       label: "About",
       heading: "About",
@@ -349,52 +265,6 @@ const en: Dictionary = {
     work: {
       lead: "Records and live sessions I recorded, produced, mixed and played on, and music written to picture. Every project has its own page you can share.",
       groups: { artists: "For artists", picture: "For picture" },
-    },
-    services: {
-      vocal: {
-        title: "Vocal production",
-        lead: "My strongest side. I record you, edit and design the vocal, and help you find the take where your voice actually opens up.",
-        price: "On request",
-        rows: [
-          { name: "Vocal recording session", note: "Recording plus working with you on delivery" },
-          { name: "Vocal editing & tuning", note: "Comping, timing, pitch" },
-          { name: "Vocal design", note: "Doubles, harmonies, ad-libs, effects" },
-          { name: "Mixing & mastering" },
-          { name: "Production from your demo" },
-          { name: "Session piano or guitar" },
-        ],
-        foot: "Send a demo or stems and I'll quote after a listen.",
-      },
-      film: {
-        title: "For film & games",
-        lead: "Original music written to picture or gameplay. Delivered as clean WAV loops, stems and cues — engine-agnostic, ready for your team to drop in.",
-        rows: [
-          { name: "Original music", price: "from $150 / min" },
-          { name: "Sound effects & UI sounds", price: "from $20 / sound" },
-          { name: "Pitch or trailer pack (3–4 loops + 10 SFX)", price: "from $450" },
-          { name: "Short film, music only", price: "from $400" },
-          { name: "Short film, music + sound design", price: "from $800" },
-        ],
-        foot: "Licence or work-for-hire, your choice. A licence costs less and keeps small budgets small.",
-      },
-      how: {
-        title: "How we work",
-        steps: [
-          "You send references, length, deadline and the edit or build.",
-          "I make a short paid sketch for one scene or a section of the song.",
-          "50% upfront, 50% on delivery.",
-          "Revisions, then final files and stems.",
-        ],
-      },
-      get: {
-        title: "You get",
-        items: [
-          "48 kHz / 24-bit WAV plus MP3 previews",
-          "Seamless loops, tested before delivery",
-          "Stems on request",
-          "No generative AI — every note played or written by hand",
-        ],
-      },
     },
     about: {
       paragraphs: [

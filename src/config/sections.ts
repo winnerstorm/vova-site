@@ -6,7 +6,7 @@
  * английская версия получает префикс /en автоматически.
  */
 
-export type SectionId = "home" | "work" | "video" | "services" | "about" | "contact";
+export type SectionId = "home" | "work" | "video" | "about" | "contact";
 
 export type Section = {
   id: SectionId;
@@ -19,7 +19,6 @@ export const sections: Section[] = [
   { id: "home", path: "/", priority: 1 },
   { id: "work", path: "/work/", priority: 0.9 },
   { id: "video", path: "/video/", priority: 0.8 },
-  { id: "services", path: "/services/", priority: 0.9 },
   { id: "about", path: "/about/", priority: 0.7 },
   { id: "contact", path: "/contact/", priority: 0.8 },
 ];

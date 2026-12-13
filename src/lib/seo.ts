@@ -178,13 +178,12 @@ export function siteJsonLd(locale: Locale) {
         "@type": "ProfessionalService",
         "@id": absoluteUrl("/#service"),
         name: `${site.name} — ${t.site.tagline}`,
-        url: absoluteUrl(localizePath(locale, "/services/")),
+        url: absoluteUrl(localizePath(locale, "/")),
         founder: { "@id": personId },
         address,
         availableLanguage: locales.map((l) => localeInfo[l].name),
         hasOfferCatalog: {
           "@type": "OfferCatalog",
-          name: t.sections.services.heading,
           itemListElement: t.site.services.map((name) => ({
             "@type": "Offer",
             itemOffered: { "@type": "Service", name, inLanguage: lang },

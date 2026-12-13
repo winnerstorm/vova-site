@@ -1,12 +1,11 @@
 /**
  * Данные бренда, не зависящие от языка.
  * Тексты, описания и keywords на каждом языке — в src/i18n/dictionaries.ts.
- * TODO: заменить плейсхолдер домена на боевой.
  */
 
 export const site = {
   // Боевой домен. Можно переопределить через NEXT_PUBLIC_SITE_URL при сборке.
-  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://vova.example").replace(/\/$/, ""),
+  url: (process.env.NEXT_PUBLIC_SITE_URL ?? "https://winnerstorm.space").replace(/\/$/, ""),
 
   name: "Winnerstorm", // сценический псевдоним
   fullName: "Vova", // для schema.org: Person.name (псевдоним — alternateName)

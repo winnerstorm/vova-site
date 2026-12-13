@@ -22,7 +22,7 @@ npm run bits -- @react-bits/SplitText-TS-CSS --dry-run  # посмотреть, 
 
 ## Как устроено
 
-- **Одностраничник с роутами.** Все секции на одной странице, но у каждой свой URL (`/work/`, `/video/`, `/services/`, `/about/`, `/contact/`) со своими title / description / keywords / canonical и своим `<h1>`. Заход на роут прокручивает к секции, при скролле меняются URL и title (`src/components/ScrollSync.tsx`), меню скроллит без перезагрузки (`NavLink.tsx`).
+- **Одностраничник с роутами.** Все секции на одной странице, но у каждой свой URL (`/work/`, `/video/`, `/about/`, `/contact/`) со своими title / description / keywords / canonical и своим `<h1>`. Заход на роут прокручивает к секции, при скролле меняются URL и title (`src/components/ScrollSync.tsx`), меню скроллит без перезагрузки (`NavLink.tsx`).
 - **Кейсы**: `/work/<slug>/`, данные в `src/config/cases.ts`.
 - **Два языка.** Русский — в корне (`/`, `/work/` …), английский — под `/en/` (`/en/`, `/en/work/` …). У каждого языка свой корневой layout (`src/app/(ru)`, `src/app/(en)/en`) и свой `<html lang>`; страницы связаны через `hreflang` (в `<head>` и в `sitemap.xml`). Переключатель RU/EN ведёт на ту же секцию в другой версии.
 - **404**: `src/app/global-not-found.tsx` → `out/404.html`. На хостинге укажите его как страницу ошибки (nginx: `error_page 404 /404.html;`).
