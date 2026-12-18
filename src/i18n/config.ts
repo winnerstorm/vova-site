@@ -1,11 +1,11 @@
 /**
- * Локали. Русский — основной, живёт в корне (/, /work/ …),
- * английский — под префиксом /en/ (/en/, /en/work/ …).
+ * Локали. Английский — основной, живёт в корне (/, /work/ …),
+ * русский — под префиксом /ru/ (/ru/, /ru/work/ …).
  */
 
-export const locales = ["ru", "en"] as const;
+export const locales = ["en", "ru"] as const;
 export type Locale = (typeof locales)[number];
-export const defaultLocale: Locale = "ru";
+export const defaultLocale: Locale = "en";
 
 /** Значение на каждом языке. */
 export type Localized<T> = Record<Locale, T>;
@@ -15,13 +15,13 @@ export const localeInfo: Localized<{ lang: string; ogLocale: string; label: stri
   en: { lang: "en", ogLocale: "en_US", label: "EN", name: "English" },
 };
 
-/** "/work/" → "/work/" (ru) или "/en/work/" (en). */
+/** "/work/" → "/work/" (en) или "/ru/work/" (ru). */
 export function localizePath(locale: Locale, path: string): string {
   if (locale === defaultLocale) return path;
   return `/${locale}${path === "/" ? "/" : path}`;
 }
 
-/** "/en/work/" → { locale: "en", path: "/work/" }. */
+/** "/ru/work/" → { locale: "ru", path: "/work/" }. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
   for (const l of locales) {
     if (l === defaultLocale) continue;

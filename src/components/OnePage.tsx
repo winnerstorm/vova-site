@@ -5,6 +5,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { ScrollSync } from "./ScrollSync";
 import { Hero } from "./Hero";
 import { WorkList } from "./WorkList";
+import { VideoSection } from "./VideoSection";
 import { AboutSection } from "./AboutSection";
 import { ContactSection } from "./ContactSection";
 
@@ -12,8 +13,6 @@ import { ContactSection } from "./ContactSection";
  * Вся одностраничная раскладка. Рендерится на каждом роуте секции;
  * `active` определяет, к какой секции прокрутить и чей заголовок станет <h1>
  * (у каждого роута свой уникальный h1 + title + description).
- *
- * Секция «Видео» пока пустая — контент добавим позже.
  */
 export function OnePage({ locale, active }: { locale: Locale; active: SectionId }) {
   const t = getDictionary(locale);
@@ -40,9 +39,9 @@ export function OnePage({ locale, active }: { locale: Locale; active: SectionId 
               {t.sections[s.id].heading}
             </Heading>
             {s.id === "work" && <WorkList locale={locale} />}
+            {s.id === "video" && <VideoSection locale={locale} />}
             {s.id === "about" && <AboutSection locale={locale} />}
             {s.id === "contact" && <ContactSection locale={locale} />}
-            {/* TODO: секция «Видео» */}
           </section>
         );
       })}

@@ -5,7 +5,7 @@ import { localeInfo, locales, localizePath, splitLocale, type Locale } from "@/i
 
 /**
  * Переключатель языка: ведёт на ту же секцию / страницу в другой версии
- * (/about/ ⇄ /en/about/). Обычная ссылка — переход между языками
+ * (/about/ ⇄ /ru/about/). Обычная ссылка — переход между языками
  * это полная загрузка страницы (у каждого языка свой <html lang>).
  */
 export function LangSwitch({ locale, label }: { locale: Locale; label: string }) {

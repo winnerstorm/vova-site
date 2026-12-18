@@ -24,7 +24,7 @@ npm run bits -- @react-bits/SplitText-TS-CSS --dry-run  # посмотреть, 
 
 - **Одностраничник с роутами.** Все секции на одной странице, но у каждой свой URL (`/work/`, `/video/`, `/about/`, `/contact/`) со своими title / description / keywords / canonical и своим `<h1>`. Заход на роут прокручивает к секции, при скролле меняются URL и title (`src/components/ScrollSync.tsx`), меню скроллит без перезагрузки (`NavLink.tsx`).
 - **Кейсы**: `/work/<slug>/`, данные в `src/config/cases.ts`.
-- **Два языка.** Русский — в корне (`/`, `/work/` …), английский — под `/en/` (`/en/`, `/en/work/` …). У каждого языка свой корневой layout (`src/app/(ru)`, `src/app/(en)/en`) и свой `<html lang>`; страницы связаны через `hreflang` (в `<head>` и в `sitemap.xml`). Переключатель RU/EN ведёт на ту же секцию в другой версии.
+- **Два языка.** Английский — в корне (`/`, `/work/` …), русский — под `/ru/` (`/ru/`, `/ru/work/` …). У каждого языка свой корневой layout (`src/app/(en)`, `src/app/(ru)/ru`) и свой `<html lang>`; страницы связаны через `hreflang` (в `<head>` и в `sitemap.xml`). Переключатель RU/EN ведёт на ту же секцию в другой версии.
 - **404**: `src/app/global-not-found.tsx` → `out/404.html`. На хостинге укажите его как страницу ошибки (nginx: `error_page 404 /404.html;`).
 
 ## Где что править
@@ -40,7 +40,7 @@ npm run bits -- @react-bits/SplitText-TS-CSS --dry-run  # посмотреть, 
 | Разметка страниц (файлы роутов — тонкие обёртки над ней) | `src/lib/pages.tsx` |
 | Первый экран: манифест (текст — `hero.lines` в словаре) → видео при скролле | `src/components/Hero.tsx`, `HeroScroll.tsx`, стили `.hero*` в `globals.css` |
 | WebGL-появление манифеста (React Bits Warp Text, настройки из демо) | `src/components/HeroWarp.tsx` (настройки эффекта), `src/components/bits/WarpText.tsx` (правки помечены `vova:`) |
-| Видео-презентация (сейчас заглушка) | `site.showreel` в `src/config/site.ts`, файлы в `public/video/` |
+| Видео-презентация (пока `src` пустой — вместо неё кольцо на WebGL, `HeroOrb.tsx`) | `site.showreel` в `src/config/site.ts`, файлы в `public/video/` |
 | Шрифты: сайт — системный San Francisco (`--font-sans` в `globals.css`), манифест первого экрана — Playfair | `src/app/globals.css`, `src/lib/fonts.ts` |
 | Meta / Open Graph / JSON-LD (schema.org) | `src/lib/seo.ts` |
 | OG-картинка (генерится при сборке) | `src/app/og.png/route.tsx` |

@@ -1,9 +1,10 @@
 /**
- * Кейсы. Каждый кейс получает страницы /work/<slug>/ и /en/work/<slug>/ (пребилдятся).
+ * Кейсы. Каждый кейс получает страницы /work/<slug>/ и /ru/work/<slug>/ (пребилдятся).
  * Языкозависимые поля задаются как { ru, en }. Годы не указываем, пока не известны.
  * `audio` — путь от public/; `audioSoon` — показать «Audio coming soon» вместо плеера.
  * Порядок в массиве — порядок в карусели.
- * `video` — YouTube-ролик на странице кейса.
+ * `video` — YouTube-ролик: такой кейс показывается в секции «Видео», а не в карусели.
+ * Превью ролика — public/video/<slug>.jpg (16:9).
  */
 import type { Localized } from "@/i18n/config";
 
@@ -121,6 +122,13 @@ export const cases: Case[] = [
     cover: "/covers/vaarka-unreleased-live.jpg",
   },
 ];
+
+type VideoCase = Case & { video: Extract<CaseVideo, { type: "youtube" }> };
+const isVideoCase = (c: Case): c is VideoCase => c.video?.type === "youtube";
+
+/** Кейсы с роликом — секция «Видео»; остальные — карусель. */
+export const videoCases = cases.filter(isVideoCase);
+export const carouselCases = cases.filter((c) => !isVideoCase(c));
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
 

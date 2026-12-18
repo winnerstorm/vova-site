@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { cases } from "@/config/cases";
+import { carouselCases } from "@/config/cases";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { WorkCarousel, type WorkCarouselItem } from "./work-carousel/WorkCarousel";
@@ -7,7 +7,7 @@ import { WorkCarousel, type WorkCarouselItem } from "./work-carousel/WorkCarouse
 const GROUPS = ["artists", "picture"] as const;
 
 const carouselItems = (locale: Locale): WorkCarouselItem[] =>
-  cases.map((c) => ({
+  carouselCases.map((c) => ({
     slug: c.slug,
     href: localizePath(locale, `/work/${c.slug}/`),
     title: c.title.replace(/ \(Live\)$/, ""),
@@ -16,7 +16,6 @@ const carouselItems = (locale: Locale): WorkCarouselItem[] =>
     roles: c.roles.en,
     cover: c.cover,
     audio: c.audio,
-    youtube: c.video?.type === "youtube" ? c.video.id : undefined,
   }));
 
 /** Секция «Кейсы»: вступление, карусель и список ссылок на страницы кейсов (SEO, скринридеры). */
@@ -32,7 +31,7 @@ export function WorkList({ locale }: { locale: Locale }) {
           <div key={group} className="works__group">
             <h3 className="works__group-title">{t.content.work.groups[group]}</h3>
             <ul>
-              {cases
+              {carouselCases
                 .filter((c) => c.group === group)
                 .map((c) => (
                   <li key={c.slug} className="works__item">

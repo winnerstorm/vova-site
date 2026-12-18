@@ -17,7 +17,6 @@ type Props = {
   labels: {
     play: string;
     pause: string;
-    watchVideo: string;
     previous: string;
     next: string;
     carousel: string;
@@ -59,7 +58,7 @@ export function WorkCarousel({ items, labels }: Props) {
   }, [items]);
 
   const item = items[index];
-  const action = item.youtube ? labels.watchVideo : playing ? labels.pause : labels.play;
+  const action = playing ? labels.pause : labels.play;
 
   return (
     <div className="carousel" ref={root}>
@@ -103,7 +102,7 @@ export function WorkCarousel({ items, labels }: Props) {
         <button
           type="button"
           className="carousel__play"
-          disabled={!item.audio && !item.youtube}
+          disabled={!item.audio}
           aria-label={`${action}: ${item.artist}, ${item.title}`}
           onClick={() => carousel.current?.play()}
         >

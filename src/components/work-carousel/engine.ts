@@ -4,7 +4,6 @@ export type CarouselItem = {
   title: string;
   cover?: string;
   audio?: string;
-  youtube?: string;
 };
 
 type Elements = {
@@ -302,10 +301,6 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
 
   async function toggle() {
     const item = items[current];
-    if (item.youtube) {
-      window.open(`https://www.youtube.com/watch?v=${item.youtube}`, "_blank", "noopener");
-      return;
-    }
     if (!item.audio) return;
     if (playing) {
       if (source && audio) offset += audio.currentTime - startedAt;

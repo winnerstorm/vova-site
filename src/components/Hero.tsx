@@ -1,6 +1,7 @@
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { HeroOrb } from "./HeroOrb";
 import { HeroScroll } from "./HeroScroll";
 import { HeroWarp } from "./HeroWarp";
 
@@ -24,16 +25,20 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
     >
       <div className="hero__sticky">
         <div className="hero__video">
-          <video
-            muted
-            loop
-            playsInline
-            preload="metadata"
-            poster={site.showreel.poster}
-            aria-label={t.hero.videoLabel}
-          >
-            <source src={site.showreel.src} type="video/mp4" />
-          </video>
+          {site.showreel.src ? (
+            <video
+              muted
+              loop
+              playsInline
+              preload="metadata"
+              poster={site.showreel.poster || undefined}
+              aria-label={t.hero.videoLabel}
+            >
+              <source src={site.showreel.src} type="video/mp4" />
+            </video>
+          ) : (
+            <HeroOrb />
+          )}
         </div>
 
         <div className="hero__text">
@@ -57,8 +62,6 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
           </p>
           <HeroWarp lines={t.hero.lines} locale={locale} />
         </div>
-
-        <p className="hero__sub">{t.hero.sub}</p>
 
         <div className="hero__bottom">
           <Heading id="home-title" className="hero__title">

@@ -6,7 +6,6 @@ import { fontVars } from "@/lib/fonts";
 import { JsonLd } from "./JsonLd";
 import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
-import { SiteCursor } from "./SiteCursor";
 import "@/app/globals.css";
 
 /** <html> + общая оболочка. Используется корневыми layout каждого языка. */
@@ -22,7 +21,6 @@ export function RootDocument({ locale, children }: { locale: Locale; children: R
         <SiteHeader locale={locale} />
         <div id="content">{children}</div>
         <SiteFooter locale={locale} />
-        <SiteCursor />
       </body>
     </html>
   );

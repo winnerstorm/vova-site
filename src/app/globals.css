@@ -336,6 +336,17 @@ img, video, iframe, svg {
   );
   will-change: clip-path;
 }
+/* Кольцо вместо шоурила (HeroOrb). Градиент — фолбэк без WebGL */
+.hero__orb {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 60% 50%, #0d0704 0, #280b04 9vmin, #ff4a1c 27vmin, #3a1209 40vmin, #0c0c0b 56vmin);
+}
+.hero__orb canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 .hero__video video {
   width: 100%;
   height: 100%;
@@ -433,31 +444,6 @@ img, video, iframe, svg {
 
 @media (prefers-reduced-motion: reduce) {
   .hero__line-inner { transform: none; }
-}
-
-/* ---------- Кастомный курсор (Blob Cursor) ---------- */
-/* Слой поверх всего сайта, клики проходят насквозь */
-.blob-cursor.site-cursor {
-  position: fixed;
-  inset: 0;
-  z-index: 1000;
-  pointer-events: none;
-  opacity: 0.5; /* курсор наполовину прозрачный */
-}
-/* Системный курсор прячем везде, включая ссылки и кнопки (там blob сам увеличивается) */
-.blob-cursor-on,
-.blob-cursor-on * {
-  cursor: none !important;
-}
-
-/* ---------- Hero: строка под манифестом ---------- */
-.hero__sub {
-  position: absolute;
-  inset: auto var(--gutter) 64px;
-  max-width: 44ch;
-  color: var(--hero-ink);
-  font-size: clamp(14px, 1.4vw, 18px);
-  opacity: calc(1 - var(--p) * 2);
 }
 
 /* ---------- Содержимое секций ---------- */
@@ -617,4 +603,65 @@ img, video, iframe, svg {
   width: 100%;
   height: 100%;
   border: 0;
+}
+
+/* ---------- Секция «Видео» ---------- */
+.videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
+  gap: 40px 24px;
+  margin-top: 40px;
+}
+.video-card {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.video-card__frame {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #000;
+}
+.video-card__frame iframe,
+.video-card__frame button,
+.video-card__frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.video-card__frame button {
+  position: relative;
+  padding: 0;
+  background: none;
+  color: var(--hero-ink, #e5e3dc);
+  cursor: pointer;
+}
+.video-card__frame img {
+  object-fit: cover;
+  opacity: 0.8;
+  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+}
+.video-card__frame svg {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  fill: currentColor;
+  transition: color 0.2s;
+}
+.video-card__frame circle {
+  fill: rgb(0 0 0 / 0.35);
+  stroke: currentColor;
+}
+@media (hover: hover) {
+  .video-card__frame button:hover img {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+  .video-card__frame button:hover svg {
+    color: var(--accent);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .video-card__frame img { transition: none; }
 }

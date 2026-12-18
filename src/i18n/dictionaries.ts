@@ -20,8 +20,6 @@ export type Dictionary = {
   hero: {
     /** Манифест первого экрана, построчно */
     lines: HeroLine[];
-    /** Строка под манифестом */
-    sub: string;
     scrollHint: string;
     videoLabel: string;
   };
@@ -67,7 +65,6 @@ const ru: Dictionary = {
       ["Я делаю так, чтобы"],
       ["это звучало как ", { accent: "запись" }, "."],
     ],
-    sub: "Вокал — моя специализация. Продакшн, сведение и мастеринг — под ключ.",
     scrollHint: "Листайте вниз",
     videoLabel: "Видео-презентация Winnerstorm",
   },
@@ -189,7 +186,6 @@ const en: Dictionary = {
       ["I make it sound"],
       ["like a ", { accent: "record" }, "."],
     ],
-    sub: "Vocals are my specialty. Production, mixing and mastering, start to finish.",
     scrollHint: "Scroll down",
     videoLabel: "Winnerstorm — video presentation",
   },

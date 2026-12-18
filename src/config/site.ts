@@ -29,12 +29,12 @@ export const site = {
 
   themeColor: "#0c0c0b",
 
-  // Видео-презентация на первом экране. TODO: заменить заглушку реальным шоурилом
-  // (mp4 H.264, 1920×1080, без звука или со звуком — тогда добавить кнопку звука).
+  // Видео-презентация на первом экране. Пока src пустой — рисуется кольцо (HeroOrb).
+  // TODO: реальный шоурил (mp4 H.264, 1920×1080, без звука или со звуком — тогда добавить кнопку звука).
   showreel: {
-    src: "/video/showreel-placeholder.mp4",
-    poster: "/video/showreel-placeholder.jpg",
-  },
+    src: "",
+    poster: "",
+  } as { src: string; poster: string },
 } as const;
 
 export const sameAs = Object.values(site.social).filter(Boolean);

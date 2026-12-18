@@ -10,15 +10,21 @@ export const metadata: Metadata = {
 
 export default function GlobalNotFound() {
   return (
-    <html lang="ru">
+    <html lang="en">
       <body>
+        {/* До декабря 2026 английская версия жила под /en/ — уводим старые ссылки в корень */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `if(/^\\/en(\\/|$)/.test(location.pathname))location.replace((location.pathname.slice(3)||"/")+location.search+location.hash)`,
+          }}
+        />
         <main className="not-found">
           <h1>404</h1>
-          <p>Страница не найдена · Page not found</p>
+          <p>Page not found · Страница не найдена</p>
           <p className="not-found__links">
-            <Link href="/">На главную</Link>
-            <Link href="/en/" hrefLang="en" lang="en">
-              Home
+            <Link href="/">Home</Link>
+            <Link href="/ru/" hrefLang="ru" lang="ru">
+              На главную
             </Link>
           </p>
         </main>

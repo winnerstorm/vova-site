@@ -14,7 +14,7 @@ import { OnePage } from "@/components/OnePage";
 
 type SlugParams = { params: Promise<{ slug: string }> };
 
-/** Роут секции одностраничника: /work/, /en/work/ … */
+/** Роут секции одностраничника: /work/, /ru/work/ … */
 export function sectionPage(locale: Locale, id: SectionId) {
   const t = getDictionary(locale);
   const section = getSection(id);
@@ -38,7 +38,7 @@ export function sectionPage(locale: Locale, id: SectionId) {
   return { metadata: sectionMetadata(locale, id), Page };
 }
 
-/** Страница кейса: /work/<slug>/, /en/work/<slug>/ */
+/** Страница кейса: /work/<slug>/, /ru/work/<slug>/ */
 export function casePage(locale: Locale) {
   const t = getDictionary(locale);
 
