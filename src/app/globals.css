@@ -599,7 +599,8 @@ img, video, iframe, svg {
   aspect-ratio: 16 / 9;
   background: #000;
 }
-.case__video iframe {
+.case__video iframe,
+.case__video video {
   width: 100%;
   height: 100%;
   border: 0;
@@ -623,6 +624,7 @@ img, video, iframe, svg {
   background: #000;
 }
 .video-card__frame iframe,
+.video-card__frame video,
 .video-card__frame button,
 .video-card__frame img {
   display: block;

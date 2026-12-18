@@ -4,7 +4,7 @@
  */
 import { notFound } from "next/navigation";
 import { getSection, type SectionId } from "@/config/sections";
-import { cases, getCase } from "@/config/cases";
+import { cases, getCase, videoPoster } from "@/config/cases";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { breadcrumbJsonLd, caseJsonLd, caseMetadata, sectionMetadata } from "@/lib/seo";
@@ -81,6 +81,18 @@ export function casePage(locale: Locale) {
                 loading="lazy"
                 allow="encrypted-media; picture-in-picture; fullscreen"
                 allowFullScreen
+              />
+            </div>
+          )}
+          {c.video?.type === "file" && (
+            <div className="case__video">
+              <video
+                src={c.video.src}
+                poster={videoPoster(c)}
+                aria-label={`${c.artist} — ${c.title}`}
+                controls
+                playsInline
+                preload="none"
               />
             </div>
           )}

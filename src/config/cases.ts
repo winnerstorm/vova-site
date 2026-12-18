@@ -3,15 +3,14 @@
  * Языкозависимые поля задаются как { ru, en }. Годы не указываем, пока не известны.
  * `audio` — путь от public/; `audioSoon` — показать «Audio coming soon» вместо плеера.
  * Порядок в массиве — порядок в карусели.
- * `video` — YouTube-ролик: такой кейс показывается в секции «Видео», а не в карусели.
+ * `video` — ролик (YouTube или файл из public/): такой кейс показывается в секции «Видео», а не в карусели.
  * Превью ролика — public/video/<slug>.jpg (16:9).
  */
 import type { Localized } from "@/i18n/config";
 
 export type CaseVideo =
   | { type: "youtube"; id: string }
-  | { type: "vimeo"; id: string }
-  | { type: "file"; src: string; poster?: string };
+  | { type: "file"; src: string };
 
 export type Case = {
   slug: string;
@@ -82,7 +81,7 @@ export const cases: Case[] = [
     artist: "Indie game",
     title: "Pitch Trailer Score",
     roles: { en: ["Original score", "Mixing"], ru: ["Оригинальная музыка", "Сведение"] },
-    audioSoon: true,
+    video: { type: "file", src: "/video/indie-game-pitch-trailer-score.mp4" },
   },
   {
     slug: "maraa-tight",
@@ -123,8 +122,11 @@ export const cases: Case[] = [
   },
 ];
 
-type VideoCase = Case & { video: Extract<CaseVideo, { type: "youtube" }> };
-const isVideoCase = (c: Case): c is VideoCase => c.video?.type === "youtube";
+type VideoCase = Case & { video: CaseVideo };
+const isVideoCase = (c: Case): c is VideoCase => Boolean(c.video);
+
+/** Превью ролика (16:9) */
+export const videoPoster = (c: Case) => `/video/${c.slug}.jpg`;
 
 /** Кейсы с роликом — секция «Видео»; остальные — карусель. */
 export const videoCases = cases.filter(isVideoCase);

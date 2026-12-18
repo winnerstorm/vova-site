@@ -1,18 +1,21 @@
 "use client";
 
 import { useState } from "react";
+import type { CaseVideo } from "@/config/cases";
 
-type Props = { id: string; name: string; poster: string; label: string };
+type Props = { video: CaseVideo; name: string; poster: string; label: string };
 
-/** Превью ролика; плеер YouTube загружается только по нажатию. */
-export function VideoCard({ id, name, poster, label }: Props) {
+/** Превью ролика; плеер (YouTube или файл) загружается только по нажатию. */
+export function VideoCard({ video, name, poster, label }: Props) {
   const [open, setOpen] = useState(false);
 
   return (
     <div className="video-card__frame">
-      {open ? (
+      {open && video.type === "file" ? (
+        <video src={video.src} poster={poster} aria-label={name} controls autoPlay playsInline />
+      ) : open && video.type === "youtube" ? (
         <iframe
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1`}
+          src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`}
           title={name}
           referrerPolicy="strict-origin-when-cross-origin"
           allow="autoplay; encrypted-media; picture-in-picture; fullscreen"

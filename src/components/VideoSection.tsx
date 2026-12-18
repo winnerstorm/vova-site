@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { videoCases } from "@/config/cases";
+import { videoCases, videoPoster } from "@/config/cases";
 import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { VideoCard } from "./VideoCard";
 
-/** Секция «Видео»: ролики с YouTube, каждый ведёт и на страницу своего кейса. */
+/** Секция «Видео»: ролики, каждый ведёт и на страницу своего кейса. */
 export function VideoSection({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
@@ -13,9 +13,9 @@ export function VideoSection({ locale }: { locale: Locale }) {
       {videoCases.map((c) => (
         <li key={c.slug} className="video-card">
           <VideoCard
-            id={c.video.id}
+            video={c.video}
             name={`${c.artist} — ${c.title}`}
-            poster={`/video/${c.slug}.jpg`}
+            poster={videoPoster(c)}
             label={t.ui.watchVideo}
           />
           <Link href={localizePath(locale, `/work/${c.slug}/`)} className="works__link">
