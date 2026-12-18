@@ -138,7 +138,7 @@ const ru: Dictionary = {
   },
   content: {
     work: {
-      lead: "Записи и live-сессии, которые я записывал, продюсировал, сводил и где играл сам, и музыка к картинке. У каждого проекта своя страница — её можно отправить ссылкой.",
+      lead: "Вокал — моя специализация. Продакшн, сведение и мастеринг — под ключ.",
       groups: { artists: "Для артистов", picture: "К картинке" },
     },
     about: {
@@ -259,7 +259,7 @@ const en: Dictionary = {
   },
   content: {
     work: {
-      lead: "Records and live sessions I recorded, produced, mixed and played on, and music written to picture. Every project has its own page you can share.",
+      lead: "Vocals are my specialty. Production, mixing and mastering, start to finish.",
       groups: { artists: "For artists", picture: "For picture" },
     },
     about: {
