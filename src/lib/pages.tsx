@@ -9,6 +9,7 @@ import { localizePath, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { breadcrumbJsonLd, caseJsonLd, caseMetadata, sectionMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
+import { VideoCard } from "@/components/VideoCard";
 import { CasePlayer } from "@/components/CasePlayer";
 import { OnePage } from "@/components/OnePage";
 
@@ -86,13 +87,11 @@ export function casePage(locale: Locale) {
           )}
           {c.video?.type === "file" && (
             <div className="case__video">
-              <video
-                src={c.video.src}
+              <VideoCard
+                video={c.video}
+                name={`${c.artist} — ${c.title}`}
                 poster={videoPoster(c)}
-                aria-label={`${c.artist} — ${c.title}`}
-                controls
-                playsInline
-                preload="none"
+                label={t.ui.watchVideo}
               />
             </div>
           )}

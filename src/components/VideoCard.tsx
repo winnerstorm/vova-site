@@ -12,7 +12,17 @@ export function VideoCard({ video, name, poster, label }: Props) {
   return (
     <div className="video-card__frame">
       {open && video.type === "file" ? (
-        <video src={video.src} poster={poster} aria-label={name} controls autoPlay playsInline />
+        <video
+          src={video.src}
+          poster={poster}
+          aria-label={name}
+          controls
+          autoPlay
+          playsInline
+          controlsList={video.noDownload ? "nodownload" : undefined}
+          disablePictureInPicture={video.noDownload}
+          onContextMenu={video.noDownload ? (e) => e.preventDefault() : undefined}
+        />
       ) : open && video.type === "youtube" ? (
         <iframe
           src={`https://www.youtube-nocookie.com/embed/${video.id}?autoplay=1&playsinline=1`}

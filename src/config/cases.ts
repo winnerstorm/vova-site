@@ -10,7 +10,7 @@ import type { Localized } from "@/i18n/config";
 
 export type CaseVideo =
   | { type: "youtube"; id: string }
-  | { type: "file"; src: string };
+  | { type: "file"; src: string; /** Убрать из плеера кнопку скачивания и меню правой кнопки */ noDownload?: boolean };
 
 export type Case = {
   slug: string;
@@ -27,6 +27,8 @@ export type Case = {
   cover?: string;
   audio?: string;
   audioSoon?: boolean;
+  /** Не показывать в карусели (страница кейса остаётся) */
+  unlisted?: boolean;
 };
 
 export const cases: Case[] = [
@@ -119,6 +121,15 @@ export const cases: Case[] = [
     title: "Unreleased (Live)",
     roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
     cover: "/covers/vaarka-unreleased-live.jpg",
+    unlisted: true,
+  },
+  {
+    slug: "observation",
+    group: "picture",
+    artist: "Animated short",
+    title: "Observation",
+    roles: { en: ["Original score"], ru: ["Оригинальная музыка"] },
+    video: { type: "file", src: "/video/observation.mp4", noDownload: true },
   },
 ];
 
@@ -130,7 +141,7 @@ export const videoPoster = (c: Case) => `/video/${c.slug}.jpg`;
 
 /** Кейсы с роликом — секция «Видео»; остальные — карусель. */
 export const videoCases = cases.filter(isVideoCase);
-export const carouselCases = cases.filter((c) => !isVideoCase(c));
+export const carouselCases = cases.filter((c) => !isVideoCase(c) && !c.unlisted);
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
 
