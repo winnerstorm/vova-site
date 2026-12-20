@@ -71,6 +71,8 @@ export const cases: Case[] = [
     title: "Я не та",
     roles: { en: ["Production"], ru: ["Продакшн"] },
     cover: "/covers/katya-panterrra-ya-ne-ta.jpg",
+    /** Ждёт звук, вернуть в карусель вместе с audio */
+    unlisted: true,
   },
   {
     slug: "katya-panterrra-russkaya-pechal",
@@ -147,7 +149,7 @@ export const cases: Case[] = [
     title: "Unreleased (Live)",
     roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
     cover: "/covers/vaarka-unreleased-live.jpg",
-    unlisted: true,
+    video: { type: "file", src: "/video/vaarka-unreleased-live.mp4" },
   },
 ];
 
