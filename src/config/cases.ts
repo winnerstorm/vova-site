@@ -57,6 +57,14 @@ export const cases: Case[] = [
     cover: "/covers/hyde-kawin-cage-of-my-mind.jpg",
   },
   {
+    slug: "maraa-hypno-live",
+    group: "artists",
+    artist: "maraa",
+    title: "Hypno (Live)",
+    roles: { en: ["Production"], ru: ["Продакшн"] },
+    video: { type: "file", src: "/video/maraa-hypno-live.mp4" },
+  },
+  {
     slug: "katya-panterrra-russkaya-pechal",
     group: "artists",
     artist: "Катя Panterrra",
