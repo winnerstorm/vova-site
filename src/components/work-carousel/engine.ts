@@ -265,89 +265,65 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
   };
 
   // ---------- Звук ----------
-  let audio: AudioContext | null = null;
-  let analyser: AnalyserNode | null = null;
-  let source: AudioBufferSourceNode | null = null;
-  let buffer: AudioBuffer | null = null;
-  const buffers = new Map<string, AudioBuffer>();
+  // Обычный <audio>, без AudioContext: его iPhone глушит в беззвучном режиме
+  const audio = new Audio();
+  audio.preload = "none";
+  /** Бас и верх трека, 30 пар байтов в секунду (scripts/audio-levels.mjs) */
+  const levels = new Map<string, Uint8Array>();
+  let track = "";
   let playing = false;
-  let startedAt = 0;
-  let offset = 0;
-  let token = 0;
   let bass = 0;
   let treble = 0;
-  let bins = new Uint8Array(0);
 
   function setPlaying(value: boolean) {
+    if (playing === value) return;
     playing = value;
     cb.onPlaying(value);
-    if (!value && !offset) progress.style.strokeDashoffset = "100";
-  }
-
-  function silence() {
-    token++;
-    if (!source) return;
-    source.onended = null;
-    source.stop();
-    source.disconnect();
-    source = null;
   }
 
   function stop() {
-    silence();
-    offset = 0;
+    audio.pause();
+    if (track) audio.currentTime = 0;
+    progress.style.strokeDashoffset = "100";
     setPlaying(false);
   }
 
-  async function toggle() {
+  audio.addEventListener("play", () => setPlaying(true), on);
+  audio.addEventListener("pause", () => setPlaying(false), on);
+  audio.addEventListener("ended", stop, on);
+
+  async function loadLevels(src: string) {
+    if (levels.has(src)) return;
+    levels.set(src, new Uint8Array(0));
+    const res = await fetch(src.replace(/\.mp3$/, ".levels"));
+    if (res.ok) levels.set(src, new Uint8Array(await res.arrayBuffer()));
+  }
+
+  function toggle() {
     const item = items[current];
     if (!item.audio) return;
     if (playing) {
-      if (source && audio) offset += audio.currentTime - startedAt;
-      silence();
-      setPlaying(false);
+      audio.pause();
       return;
     }
-    if (!audio) {
-      // iPhone: играть и при выключенном звонке, как обычный плеер
-      const session = (navigator as Navigator & { audioSession?: { type: string } }).audioSession;
-      if (session) session.type = "playback";
-      audio = new AudioContext();
-      analyser = audio.createAnalyser();
-      analyser.fftSize = 1024;
-      analyser.smoothingTimeConstant = 0.72;
-      analyser.connect(audio.destination);
-      bins = new Uint8Array(analyser.frequencyBinCount);
+    if (track !== item.audio) {
+      track = item.audio;
+      audio.src = track;
     }
-    void audio.resume();
-    const mine = ++token;
-    setPlaying(true);
-    try {
-      let data = buffers.get(item.audio);
-      if (!data) {
-        const res = await fetch(item.audio);
-        if (!res.ok) throw new Error(`${item.audio}: ${res.status}`);
-        data = await audio.decodeAudioData(await res.arrayBuffer());
-        buffers.set(item.audio, data);
-      }
-      if (mine !== token || dead) return;
-      buffer = data;
-      source = audio.createBufferSource();
-      source.buffer = data;
-      source.connect(analyser!);
-      source.onended = stop;
-      source.start(0, offset);
-      startedAt = audio.currentTime;
-    } catch (error) {
+    // Без уровней трек играет, просто обложка не двигается в такт
+    loadLevels(track).catch(() => {});
+    // play() — сразу в обработчике нажатия, иначе iOS его не разрешит
+    audio.play().catch((error: DOMException) => {
+      if (error.name === "AbortError") return;
       console.error(error);
-      if (mine === token && !dead) stop();
-    }
+      if (!dead) stop();
+    });
   }
 
   /** Кнопка play: нажатие отдаётся кругом по обложке */
   function play() {
     if (items[current].audio) ripple(geo.cx, geo.cy, 0.55);
-    void toggle();
+    toggle();
   }
 
   // ---------- Управление ----------
@@ -374,6 +350,7 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     (e) => {
       if (e.button || !e.isPrimary) return;
       const [x, y] = local(e);
+      tapped = false;
       drag = { x, pos, moved: 0, lastX: x, lastT: e.timeStamp, v: 0 };
       finger = onCover(x, y);
       canvas.setPointerCapture(e.pointerId);
@@ -405,6 +382,17 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
   );
   canvas.addEventListener("pointerleave", () => (pointer.on = 0), on);
 
+  // Звук включаем по click, а не по pointerup: его iOS точно считает нажатием
+  let tapped = false;
+  canvas.addEventListener(
+    "click",
+    () => {
+      if (tapped) toggle();
+      tapped = false;
+    },
+    on,
+  );
+
   const release = (e: PointerEvent) => {
     if (!drag || !e.isPrimary) return;
     const d = drag;
@@ -416,7 +404,7 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
       const [cx, cy] = onCover(x, y);
       if (Math.abs(cy) > 0.56) return;
       ripple(x, y, 0.8);
-      if (Math.abs(cx) < 0.5) void toggle();
+      if (Math.abs(cx) < 0.5) tapped = true;
       else step(Math.sign(cx) * (Math.abs(cx) > 1.1 ? 2 : 1));
       return;
     }
@@ -498,12 +486,12 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
 
     let low = 0;
     let high = 0;
-    if (playing && source && audio && analyser && buffer) {
-      analyser.getByteFrequencyData(bins);
-      for (let i = 1; i < 5; i++) low += bins[i] / 4 / 255;
-      for (let i = 40; i < 160; i++) high += bins[i] / 120 / 255;
-      low = Math.max(0, low - 0.5) * 2;
-      const done = (offset + audio.currentTime - startedAt) / buffer.duration;
+    if (playing) {
+      const at = Math.floor(audio.currentTime * 30) * 2;
+      const data = levels.get(track);
+      low = Math.max(0, (data?.[at] ?? 0) / 255 - 0.5) * 2;
+      high = (data?.[at + 1] ?? 0) / 255;
+      const done = audio.currentTime / (audio.duration || Infinity);
       progress.style.strokeDashoffset = String(100 - 100 * clamp(done, 0, 1));
     }
     bass += (low - bass) * (low > bass ? 0.55 : 0.12);
@@ -636,8 +624,8 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     resize.disconnect();
     approach.disconnect();
     visible.disconnect();
-    silence();
-    void audio?.close();
+    audio.pause();
+    audio.removeAttribute("src");
     if (!gl) return;
     [scene, ...covers, ...titles].forEach((t) => gl.deleteTexture(t));
     gl.deleteRenderbuffer(color);

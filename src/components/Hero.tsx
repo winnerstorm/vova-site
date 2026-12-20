@@ -63,14 +63,10 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
           <HeroWarp lines={t.hero.lines} locale={locale} />
         </div>
 
-        <div className="hero__bottom">
-          <Heading id="home-title" className="hero__title">
-            {t.sections.home.heading}
-          </Heading>
-          <span className="hero__hint" aria-hidden="true">
-            {t.hero.scrollHint} <span className="hero__arrow">↓</span>
-          </span>
-        </div>
+        {/* Заголовок страницы для поиска и скринридеров, на экране не виден */}
+        <Heading id="home-title" className="hero__title">
+          {t.sections.home.heading}
+        </Heading>
       </div>
       <HeroScroll />
     </section>

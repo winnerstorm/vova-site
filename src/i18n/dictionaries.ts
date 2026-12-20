@@ -20,7 +20,6 @@ export type Dictionary = {
   hero: {
     /** Манифест первого экрана, построчно */
     lines: HeroLine[];
-    scrollHint: string;
     videoLabel: string;
   };
   site: {
@@ -65,7 +64,6 @@ const ru: Dictionary = {
       ["Я делаю так, чтобы"],
       ["это звучало как ", { accent: "запись" }, "."],
     ],
-    scrollHint: "Листайте вниз",
     videoLabel: "Видео-презентация Winnerstorm",
   },
   site: {
@@ -186,7 +184,6 @@ const en: Dictionary = {
       ["I make it sound"],
       ["like a ", { accent: "record" }, "."],
     ],
-    scrollHint: "Scroll down",
     videoLabel: "Winnerstorm — video presentation",
   },
   site: {
