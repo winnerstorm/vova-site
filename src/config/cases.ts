@@ -123,14 +123,6 @@ export const cases: Case[] = [
     cover: "/covers/vaarka-unreleased-live.jpg",
     unlisted: true,
   },
-  {
-    slug: "observation",
-    group: "picture",
-    artist: "Animated short",
-    title: "Observation",
-    roles: { en: ["Original score"], ru: ["Оригинальная музыка"] },
-    video: { type: "file", src: "/video/observation.mp4", noDownload: true },
-  },
 ];
 
 type VideoCase = Case & { video: CaseVideo };
