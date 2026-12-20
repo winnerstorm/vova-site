@@ -107,6 +107,7 @@ export const cases: Case[] = [
     artist: "Катя Panterrra",
     title: "Фонари",
     roles: { en: ["Production"], ru: ["Продакшн"] },
+    audio: "/audio/katya-panterrra-fonari.mp3",
     cover: "/covers/katya-panterrra-fonari.jpg",
   },
   {
