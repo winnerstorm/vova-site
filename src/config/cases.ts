@@ -102,6 +102,14 @@ export const cases: Case[] = [
     video: { type: "file", src: "/video/indie-game-pitch-trailer-score.mp4" },
   },
   {
+    slug: "katya-panterrra-fonari",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Фонари",
+    roles: { en: ["Production"], ru: ["Продакшн"] },
+    cover: "/covers/katya-panterrra-fonari.jpg",
+  },
+  {
     slug: "maraa-tight",
     group: "artists",
     artist: "maraa",
