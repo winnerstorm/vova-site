@@ -120,6 +120,7 @@ export const cases: Case[] = [
     artist: "maraa",
     title: "Again",
     roles: { en: ["Piano"], ru: ["Фортепиано"] },
+    video: { type: "file", src: "/video/maraa-again.mp4" },
     cover: "/covers/maraa-again.jpg",
   },
   {
