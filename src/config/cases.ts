@@ -65,6 +65,14 @@ export const cases: Case[] = [
     video: { type: "file", src: "/video/maraa-hypno-live.mp4" },
   },
   {
+    slug: "katya-panterrra-ya-ne-ta",
+    group: "artists",
+    artist: "Катя Panterrra",
+    title: "Я не та",
+    roles: { en: ["Production"], ru: ["Продакшн"] },
+    cover: "/covers/katya-panterrra-ya-ne-ta.jpg",
+  },
+  {
     slug: "katya-panterrra-russkaya-pechal",
     group: "artists",
     artist: "Катя Panterrra",
