@@ -70,9 +70,8 @@ export const cases: Case[] = [
     artist: "Катя Panterrra",
     title: "Я не та",
     roles: { en: ["Production"], ru: ["Продакшн"] },
+    audio: "/audio/katya-panterrra-ya-ne-ta.mp3",
     cover: "/covers/katya-panterrra-ya-ne-ta.jpg",
-    /** Ждёт звук, вернуть в карусель вместе с audio */
-    unlisted: true,
   },
   {
     slug: "katya-panterrra-russkaya-pechal",
