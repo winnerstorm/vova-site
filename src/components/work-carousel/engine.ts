@@ -1,3 +1,4 @@
+import { createScrubber, type ScrubberElements } from "./scrubber";
 import { POST_FRAG, POST_VERT, RIBBON_FRAG, RIBBON_VERT } from "./shaders";
 
 export type CarouselItem = {
@@ -15,11 +16,22 @@ type Elements = {
   title: HTMLElement;
   info: HTMLElement;
   progress: SVGCircleElement;
+  seek: ScrubberElements;
 };
 
-type Callbacks = { onChange: (index: number) => void; onPlaying: (playing: boolean) => void };
+type Callbacks = {
+  onChange: (index: number) => void;
+  onPlaying: (playing: boolean) => void;
+};
 
-type Drag = { x: number; pos: number; moved: number; lastX: number; lastT: number; v: number };
+type Drag = {
+  x: number;
+  pos: number;
+  moved: number;
+  lastX: number;
+  lastT: number;
+  v: number;
+};
 
 const INK = "#e5e3dc";
 const GRID = 40;
@@ -31,8 +43,12 @@ const clamp = (x: number, a: number, b: number) => Math.min(b, Math.max(a, x));
  * поверх — оптика первого экрана. Возвращает управление и destroy().
  * Без WebGL2 работает как обычная листалка (класс .carousel--flat на корне).
  */
-export function createCarousel(el: Elements, items: CarouselItem[], cb: Callbacks) {
-  const { root, canvas, slot, title, info, progress } = el;
+export function createCarousel(
+  el: Elements,
+  items: CarouselItem[],
+  cb: Callbacks,
+) {
+  const { root, canvas, slot, title, info, progress, seek } = el;
   const n = items.length;
   const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const gl = canvas.getContext("webgl2", {
@@ -65,7 +81,13 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
   let dpr = Math.min(devicePixelRatio || 1, 2);
   const geo = { w: 1, h: 1, s: 1, cx: 0, cy: 0, titleY: 0, titleH: 1 };
 
-  function program(g: WebGL2RenderingContext, vert: string, frag: string, u: Uniforms, names: string[]) {
+  function program(
+    g: WebGL2RenderingContext,
+    vert: string,
+    frag: string,
+    u: Uniforms,
+    names: string[],
+  ) {
     const p = g.createProgram();
     for (const [type, source] of [
       [g.VERTEX_SHADER, vert],
@@ -90,7 +112,11 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     g.bindTexture(g.TEXTURE_2D, t);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_S, g.CLAMP_TO_EDGE);
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_WRAP_T, g.CLAMP_TO_EDGE);
-    g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MIN_FILTER, mipmap ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR);
+    g.texParameteri(
+      g.TEXTURE_2D,
+      g.TEXTURE_MIN_FILTER,
+      mipmap ? g.LINEAR_MIPMAP_LINEAR : g.LINEAR,
+    );
     g.texParameteri(g.TEXTURE_2D, g.TEXTURE_MAG_FILTER, g.LINEAR);
     return t;
   }
@@ -106,13 +132,53 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
   }
 
   async function init(g: WebGL2RenderingContext) {
-    ribbon = program(g, RIBBON_VERT, RIBBON_FRAG, U, ["D", "B", "T", "L", "H", "P", "F", "S", "Cy", "M", "K"]);
-    post = program(g, POST_VERT, POST_FRAG, P, ["A", "X", "R", "Pt", "Pa", "T", "I", "Rv", "V", "Vs", "Q", "Hs", "Ck", "Tr"]);
+    ribbon = program(g, RIBBON_VERT, RIBBON_FRAG, U, [
+      "D",
+      "B",
+      "T",
+      "L",
+      "H",
+      "P",
+      "F",
+      "S",
+      "Cy",
+      "M",
+      "K",
+    ]);
+    post = program(g, POST_VERT, POST_FRAG, P, [
+      "A",
+      "X",
+      "R",
+      "Pt",
+      "Pa",
+      "T",
+      "I",
+      "Rv",
+      "V",
+      "Vs",
+      "Q",
+      "Hs",
+      "Ck",
+      "Tr",
+    ]);
     const cells: number[] = [];
     const at = (i: number) => i / GRID - 0.5;
     for (let y = 0; y < GRID; y++)
       for (let x = 0; x < GRID; x++)
-        cells.push(at(x), at(y), at(x + 1), at(y), at(x), at(y + 1), at(x + 1), at(y), at(x + 1), at(y + 1), at(x), at(y + 1));
+        cells.push(
+          at(x),
+          at(y),
+          at(x + 1),
+          at(y),
+          at(x),
+          at(y + 1),
+          at(x + 1),
+          at(y),
+          at(x + 1),
+          at(y + 1),
+          at(x),
+          at(y + 1),
+        );
     grid = mesh(g, cells);
     quad = mesh(g, [-1, -1, 3, -1, -1, 3]);
 
@@ -123,9 +189,15 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
         const img = new Image();
         img.src = cover;
         // Обложка не загрузилась — вместо неё останется сгенерированный свет
-        return img.decode().then(() => img, () => null);
+        return img.decode().then(
+          () => img,
+          () => null,
+        );
       }),
-      document.fonts.load(`500 60px ${family}`, "AЯ").then(() => null, () => null),
+      document.fonts.load(`500 60px ${family}`, "AЯ").then(
+        () => null,
+        () => null,
+      ),
     ]);
     if (dead || g.isContextLost()) return;
     g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, true);
@@ -141,6 +213,7 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
   }
 
   function size() {
+    scrubber.size();
     const box = root.getBoundingClientRect();
     if (!box.width) return;
     const s = slot.getBoundingClientRect();
@@ -165,26 +238,69 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     gl.deleteFramebuffer(resolve);
     gl.deleteFramebuffer(msaa);
     scene = texture(gl);
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, width, height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
+    gl.texImage2D(
+      gl.TEXTURE_2D,
+      0,
+      gl.RGBA8,
+      width,
+      height,
+      0,
+      gl.RGBA,
+      gl.UNSIGNED_BYTE,
+      null,
+    );
     resolve = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, resolve);
-    gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, scene, 0);
+    gl.framebufferTexture2D(
+      gl.FRAMEBUFFER,
+      gl.COLOR_ATTACHMENT0,
+      gl.TEXTURE_2D,
+      scene,
+      0,
+    );
     const samples = Math.min(4, gl.getParameter(gl.MAX_SAMPLES));
     color = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, color);
-    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.RGBA8, width, height);
+    gl.renderbufferStorageMultisample(
+      gl.RENDERBUFFER,
+      samples,
+      gl.RGBA8,
+      width,
+      height,
+    );
     depth = gl.createRenderbuffer();
     gl.bindRenderbuffer(gl.RENDERBUFFER, depth);
-    gl.renderbufferStorageMultisample(gl.RENDERBUFFER, samples, gl.DEPTH_COMPONENT16, width, height);
+    gl.renderbufferStorageMultisample(
+      gl.RENDERBUFFER,
+      samples,
+      gl.DEPTH_COMPONENT16,
+      width,
+      height,
+    );
     msaa = gl.createFramebuffer();
     gl.bindFramebuffer(gl.FRAMEBUFFER, msaa);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.RENDERBUFFER, color);
-    gl.framebufferRenderbuffer(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.RENDERBUFFER, depth);
+    gl.framebufferRenderbuffer(
+      gl.FRAMEBUFFER,
+      gl.COLOR_ATTACHMENT0,
+      gl.RENDERBUFFER,
+      color,
+    );
+    gl.framebufferRenderbuffer(
+      gl.FRAMEBUFFER,
+      gl.DEPTH_ATTACHMENT,
+      gl.RENDERBUFFER,
+      depth,
+    );
     drawTitles(gl, fontSize, pad, th);
   }
 
   /** Названия рисуем в текстуры: шейдер рассыпает и собирает их от положения пальца. */
-  function drawTitles(g: WebGL2RenderingContext, fontSize: number, pad: number, th: number) {
+  function drawTitles(
+    g: WebGL2RenderingContext,
+    fontSize: number,
+    pad: number,
+    th: number,
+  ) {
     const family = getComputedStyle(title).fontFamily;
     const max = geo.w - 32;
     items.forEach((item, i) => {
@@ -207,7 +323,10 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
         if (geo.w < 700 && words.length > 1) {
           let best = Infinity;
           for (let k = 1; k < words.length; k++) {
-            const pair = [words.slice(0, k).join(" "), words.slice(k).join(" ")];
+            const pair = [
+              words.slice(0, k).join(" "),
+              words.slice(k).join(" "),
+            ];
             const widest = Math.max(...pair.map(measure));
             if (widest < best) {
               best = widest;
@@ -225,7 +344,11 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
       x.textAlign = "center";
       x.textBaseline = "alphabetic";
       lines.forEach((line, k) =>
-        x.fillText(line, geo.w / 2, th - pad - f * 0.12 - (lines.length - 1 - k) * f * 0.92),
+        x.fillText(
+          line,
+          geo.w / 2,
+          th - pad - f * 0.12 - (lines.length - 1 - k) * f * 0.92,
+        ),
       );
       g.deleteTexture(titles[i]);
       titles[i] = texture(g);
@@ -285,10 +408,19 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     audio.pause();
     if (track) audio.currentTime = 0;
     progress.style.strokeDashoffset = "100";
+    scrubber.setOpen(false);
     setPlaying(false);
   }
 
-  audio.addEventListener("play", () => setPlaying(true), on);
+  const scrubber = createScrubber(seek, audio, calm, events.signal);
+  audio.addEventListener(
+    "play",
+    () => {
+      scrubber.setOpen(true);
+      setPlaying(true);
+    },
+    on,
+  );
   audio.addEventListener("pause", () => setPlaying(false), on);
   audio.addEventListener("ended", stop, on);
 
@@ -332,7 +464,10 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     return [e.clientX - b.left, e.clientY - b.top];
   };
   /** Точка в координатах центральной обложки: края на ±0.5 */
-  const onCover = (x: number, y: number): [number, number] => [(x - geo.cx) / geo.s, -(y - geo.cy) / geo.s];
+  const onCover = (x: number, y: number): [number, number] => [
+    (x - geo.cx) / geo.s,
+    -(y - geo.cy) / geo.s,
+  ];
 
   root.addEventListener(
     "keydown",
@@ -410,7 +545,11 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     }
     const v = e.timeStamp - d.lastT > 90 ? 0 : d.v;
     const from = Math.round(d.pos);
-    target = clamp(Math.round(target + clamp(v * 0.2, -1.6, 1.6)), from - 3, from + 3);
+    target = clamp(
+      Math.round(target + clamp(v * 0.2, -1.6, 1.6)),
+      from - 3,
+      from + 3,
+    );
   };
   canvas.addEventListener("pointerup", release, on);
   canvas.addEventListener("pointercancel", release, on);
@@ -462,7 +601,8 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
         const h = Math.min(rest, 0.006);
         vel += (stiffness * (target - pos) - damping * vel) * h;
         pos += vel * h;
-        bendV += (250 * (clamp(vel * 0.24, -1.15, 1.15) - bend) - 13 * bendV) * h;
+        bendV +=
+          (250 * (clamp(vel * 0.24, -1.15, 1.15) - bend) - 13 * bendV) * h;
         bend += bendV * h;
         pressV += (230 * ((drag ? 1 : 0) - press) - 17 * pressV) * h;
         press += pressV * h;
@@ -486,23 +626,28 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
 
     let low = 0;
     let high = 0;
+    // На паузе после перемотки кольцо тоже должно стоять на новом месте
+    if (!audio.ended && audio.currentTime > 0) {
+      const done = audio.currentTime / (audio.duration || Infinity);
+      progress.style.strokeDashoffset = String(100 - 100 * clamp(done, 0, 1));
+    }
     if (playing) {
       const at = Math.floor(audio.currentTime * 30) * 2;
       const data = levels.get(track);
       low = Math.max(0, (data?.[at] ?? 0) / 255 - 0.5) * 2;
       high = (data?.[at + 1] ?? 0) / 255;
-      const done = audio.currentTime / (audio.duration || Infinity);
-      progress.style.strokeDashoffset = String(100 - 100 * clamp(done, 0, 1));
     }
     bass += (low - bass) * (low > bass ? 0.55 : 0.12);
     treble += (high - treble) * 0.25;
+    scrubber.frame(dt, levels.get(track), bass);
 
     if (!gl || !ready || !width) return;
     intro = Math.min(1, intro + dt / 1.6);
     const follow = 1 - Math.exp(-dt / 0.13);
     pointer.x += (pointer.tx - pointer.x) * follow;
     pointer.y += (pointer.ty - pointer.y) * follow;
-    pointer.a += ((calm ? 0 : pointer.on) - pointer.a) * (1 - Math.exp(-dt / 0.27));
+    pointer.a +=
+      ((calm ? 0 : pointer.on) - pointer.a) * (1 - Math.exp(-dt / 0.27));
     for (const r of ripples) if (r[3] > 0 && (r[2] += dt) > 1.6) r[3] = 0;
     draw(gl, near, between);
 
@@ -545,7 +690,18 @@ export function createCarousel(el: Elements, items: CarouselItem[], cb: Callback
     }
     g.bindFramebuffer(g.READ_FRAMEBUFFER, msaa);
     g.bindFramebuffer(g.DRAW_FRAMEBUFFER, resolve);
-    g.blitFramebuffer(0, 0, width, height, 0, 0, width, height, g.COLOR_BUFFER_BIT, g.NEAREST);
+    g.blitFramebuffer(
+      0,
+      0,
+      width,
+      height,
+      0,
+      0,
+      width,
+      height,
+      g.COLOR_BUFFER_BIT,
+      g.NEAREST,
+    );
 
     g.bindFramebuffer(g.FRAMEBUFFER, null);
     g.disable(g.DEPTH_TEST);

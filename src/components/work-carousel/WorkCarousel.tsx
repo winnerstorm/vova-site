@@ -20,6 +20,7 @@ type Props = {
     previous: string;
     next: string;
     carousel: string;
+    seek: string;
   };
 };
 
@@ -31,6 +32,10 @@ export function WorkCarousel({ items, labels }: Props) {
   const title = useRef<HTMLParagraphElement>(null);
   const info = useRef<HTMLDivElement>(null);
   const progress = useRef<SVGCircleElement>(null);
+  const seek = useRef<HTMLDivElement>(null);
+  const wave = useRef<HTMLCanvasElement>(null);
+  const now = useRef<HTMLSpanElement>(null);
+  const total = useRef<HTMLSpanElement>(null);
   const carousel = useRef<ReturnType<typeof createCarousel> | null>(null);
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -44,6 +49,12 @@ export function WorkCarousel({ items, labels }: Props) {
         title: title.current!,
         info: info.current!,
         progress: progress.current!,
+        seek: {
+          box: seek.current!,
+          canvas: wave.current!,
+          now: now.current!,
+          total: total.current!,
+        },
       },
       items,
       { onChange: setIndex, onPlaying: setPlaying },
@@ -93,9 +104,37 @@ export function WorkCarousel({ items, labels }: Props) {
           ))}
         </p>
       </div>
+      <div
+        className="carousel__seek"
+        ref={seek}
+        role="slider"
+        tabIndex={-1}
+        aria-hidden="true"
+        aria-label={`${labels.seek}: ${item.artist}, ${item.title}`}
+        aria-valuemin={0}
+        aria-valuemax={0}
+        aria-valuenow={0}
+      >
+        <span className="carousel__time" ref={now} />
+        <canvas ref={wave} className="carousel__wave" />
+        <span className="carousel__time" ref={total} />
+      </div>
       <div className="carousel__controls">
-        <button type="button" className="carousel__nav" aria-label={labels.previous} onClick={() => carousel.current?.step(-1)}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+        <button
+          type="button"
+          className="carousel__nav"
+          aria-label={labels.previous}
+          onClick={() => carousel.current?.step(-1)}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            aria-hidden="true"
+          >
             <path d="M12.5 4l-6 6 6 6" />
           </svg>
         </button>
@@ -106,16 +145,48 @@ export function WorkCarousel({ items, labels }: Props) {
           aria-label={`${action}: ${item.artist}, ${item.title}`}
           onClick={() => carousel.current?.play()}
         >
-          <svg className="carousel__ring" viewBox="0 0 60 60" aria-hidden="true">
+          <svg
+            className="carousel__ring"
+            viewBox="0 0 60 60"
+            aria-hidden="true"
+          >
             <circle cx="30" cy="30" r="29" />
-            <circle ref={progress} className="carousel__progress" cx="30" cy="30" r="29" pathLength={100} />
+            <circle
+              ref={progress}
+              className="carousel__progress"
+              cx="30"
+              cy="30"
+              r="29"
+              pathLength={100}
+            />
           </svg>
-          <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-            <path d={playing ? "M3 2h4v12H3zM9 2h4v12H9z" : "M4 2l10 6-10 6z"} />
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 16 16"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <path
+              d={playing ? "M3 2h4v12H3zM9 2h4v12H9z" : "M4 2l10 6-10 6z"}
+            />
           </svg>
         </button>
-        <button type="button" className="carousel__nav" aria-label={labels.next} onClick={() => carousel.current?.step(1)}>
-          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.25" aria-hidden="true">
+        <button
+          type="button"
+          className="carousel__nav"
+          aria-label={labels.next}
+          onClick={() => carousel.current?.step(1)}
+        >
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 20 20"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.25"
+            aria-hidden="true"
+          >
             <path d="M7.5 4l6 6-6 6" />
           </svg>
         </button>
