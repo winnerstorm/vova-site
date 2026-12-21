@@ -164,6 +164,15 @@ export const cases: Case[] = [
     cover: "/covers/vaarka-unreleased-live.jpg",
     video: { type: "file", src: "/video/vaarka-unreleased-live.mp4" },
   },
+  {
+    slug: "observation",
+    group: "picture",
+    artist: "Animated short",
+    title: "Observation",
+    roles: { en: ["Original score"], ru: ["Оригинальная музыка"] },
+    // Сцена с луной 0:07–1:13, без кнопки скачивания
+    video: { type: "file", src: "/video/observation.mp4", noDownload: true },
+  },
 
 ];
 
