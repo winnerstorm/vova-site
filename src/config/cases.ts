@@ -155,17 +155,6 @@ export const cases: Case[] = [
     cover: "/covers/katya-panterrra-tam-daleko.jpg",
   },
   {
-    slug: "serji-shu-letniy-dozhd",
-    group: "artists",
-    artist: "Serji Shu",
-    title: "Летний дождь",
-    roles: {
-      en: ["Production", "Vocal production"],
-      ru: ["Продакшн", "Вокальный продакшн"],
-    },
-    video: { type: "youtube", id: "poJdSZghVhU" },
-  },
-  {
     slug: "maraa-again",
     group: "artists",
     artist: "maraa",
@@ -219,11 +208,7 @@ export const videoGroups = (
     },
     {
       key: "clips",
-      slugs: [
-        "hyde-kawin-cage-of-my-mind-mood",
-        "serji-shu-letniy-dozhd",
-        "maraa-again",
-      ],
+      slugs: ["hyde-kawin-cage-of-my-mind-mood", "maraa-again"],
     },
     {
       key: "picture",
