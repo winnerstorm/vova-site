@@ -35,7 +35,7 @@ export type Dictionary = {
   /** Тексты содержимого секций */
   content: {
     work: { lead: string; groups: { artists: string; picture: string } };
-    about: { paragraphs: string[]; facts: { big: string; text: string }[] };
+    about: { paragraphs: string[] };
     contact: {
       lead: string;
       copy: string;
@@ -135,7 +135,7 @@ const ru: Dictionary = {
       heading: "Обо мне",
       title: "Обо мне",
       description:
-        "Я Вова, работаю как Winnerstorm. 18 лет в музыке, фортепиано и гитары. Лучше всего у меня получается вокал: записываю певцов, правлю и собираю дизайн голоса и помогаю им раскрыться в студии.",
+        "Привет, я Вова (Winnerstorm), музыкальный продюсер с 18-летним опытом. Играю на фортепиано и гитаре, пишу и продюсирую музыку, свожу и мастерю треки, преподаю вокал.",
       keywords: ["вокальный продюсер биография", "музыкант", "Тбилиси"],
     },
     contact: {
@@ -157,14 +157,10 @@ const ru: Dictionary = {
     },
     about: {
       paragraphs: [
-        "Я Вова, работаю как Winnerstorm. 18 лет в музыке, фортепиано и гитары. Лучше всего у меня получается вокал: записываю певцов, правлю и собираю дизайн голоса и помогаю им раскрыться в студии.",
-        "Абсолютный слух позволяет слышать каждую деталь дубля, а как музыкант я понимаю, что нужно артисту на сессии. Работаю в Тбилиси и удалённо с артистами из любой страны.",
-      ],
-      facts: [
-        { big: "18", text: "лет в музыке" },
-        { big: "Абсолютный слух", text: "каждая деталь дубля" },
-        { big: "Фортепиано · Гитары", text: "играю на записях сам" },
-        { big: "UTC+4", text: "Тбилиси, работаю удалённо" },
+        "Привет, я Вова (Winnerstorm), музыкальный продюсер с 18-летним опытом.",
+        "Я играю на фортепиано и гитаре, пишу и продюсирую музыку, свожу и мастерю треки, преподаю вокал.",
+        "Могу превратить вашу мелодию в готовую песню в любом жанре. Делаю вокальные аранжировки и вокальный дизайн, чтобы ваш голос звучал так, как вы хотите, и с нужным характером. В студии проведу вас через запись и помогу раскрыть ваш голос по максимуму.",
+        "У меня абсолютный слух, поэтому я работаю быстро и точно.",
       ],
     },
     contact: {
@@ -268,7 +264,7 @@ const en: Dictionary = {
       heading: "About",
       title: "About",
       description:
-        "I'm Vova, working as Winnerstorm. 18 years in music, piano and guitars. What I do best is vocals: I record singers, edit and design their voice, and help them open up in the booth.",
+        "Hi, I'm Vova (Winnerstorm), a music producer with 18 years of experience. I play piano and guitar, write and produce music, mix and master tracks, and teach vocals.",
       keywords: ["vocal producer bio", "musician", "Tbilisi"],
     },
     contact: {
@@ -287,14 +283,10 @@ const en: Dictionary = {
     },
     about: {
       paragraphs: [
-        "I'm Vova, working as Winnerstorm. 18 years in music, piano and guitars. What I do best is vocals: I record singers, edit and design their voice, and help them open up in the booth.",
-        "Absolute pitch means I hear every detail of a take, and as a player myself I know what a singer needs from the session. I work in Tbilisi and remotely with artists anywhere.",
-      ],
-      facts: [
-        { big: "18", text: "years in music" },
-        { big: "Absolute pitch", text: "every detail of the take" },
-        { big: "Piano · Guitars", text: "played on the records" },
-        { big: "UTC+4", text: "Tbilisi, remote worldwide" },
+        "Hi, I'm Vova (Winnerstorm), a music producer with 18 years of experience.",
+        "I play piano and guitar, write and produce music, mix and master tracks, and teach vocals.",
+        "I can turn your melody into a finished song in any genre. I also create vocal arrangements and design your vocals so they have the sound and character you're after. In the studio, I'll guide you through recording and help you get the best out of your voice.",
+        "I have perfect pitch, which lets me work fast and accurately.",
       ],
     },
     contact: {
