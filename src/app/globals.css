@@ -9,8 +9,9 @@
   /* Один шрифт на весь сайт: San Francisco.
      SF нельзя встраивать как веб-шрифт (лицензия Apple), поэтому берём системный:
      на macOS / iOS это SF, на Windows / Android — системный sans (Segoe UI / Roboto). */
-  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", system-ui,
-    "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-sans:
+    -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
 
   --gutter: clamp(16px, 4vw, 48px);
   --header-h: 64px;
@@ -41,7 +42,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-h1, h2, h3, p, ul, figure {
+h1,
+h2,
+h3,
+p,
+ul,
+figure {
   margin: 0;
 }
 
@@ -55,7 +61,10 @@ a {
   text-decoration: none;
 }
 
-img, video, iframe, svg {
+img,
+video,
+iframe,
+svg {
   display: block;
   max-width: 100%;
 }
@@ -71,7 +80,9 @@ img, video, iframe, svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
@@ -224,7 +235,11 @@ img, video, iframe, svg {
 }
 .player__bar::-webkit-slider-runnable-track {
   height: 2px;
-  background: linear-gradient(to right, var(--accent) var(--fill), var(--line) var(--fill));
+  background: linear-gradient(
+    to right,
+    var(--accent) var(--fill),
+    var(--line) var(--fill)
+  );
 }
 .player__bar::-moz-range-track {
   height: 2px;
@@ -332,7 +347,8 @@ img, video, iframe, svg {
   position: absolute;
   inset: 0;
   clip-path: inset(
-    calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) round calc((1 - var(--p)) * 32px)
+    calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) round
+      calc((1 - var(--p)) * 32px)
   );
   will-change: clip-path;
 }
@@ -340,7 +356,14 @@ img, video, iframe, svg {
 .hero__orb {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 60% 50%, #0d0704 0, #280b04 9vmin, #ff4a1c 27vmin, #3a1209 40vmin, #0c0c0b 56vmin);
+  background: radial-gradient(
+    circle at 60% 50%,
+    #0d0704 0,
+    #280b04 9vmin,
+    #ff4a1c 27vmin,
+    #3a1209 40vmin,
+    #0c0c0b 56vmin
+  );
 }
 .hero__orb canvas {
   display: block;
@@ -369,7 +392,9 @@ img, video, iframe, svg {
 .hero__manifesto {
   font-family: var(--font-hero), Georgia, serif;
   font-weight: 500;
-  font-variation-settings: "opsz" 1200, "wdth" 87.5;
+  font-variation-settings:
+    "opsz" 1200,
+    "wdth" 87.5;
   font-size: var(--hero-size);
   line-height: 0.88;
   letter-spacing: -0.03em;
@@ -390,9 +415,10 @@ img, video, iframe, svg {
   animation-delay: calc(0.15s + var(--i) * 0.09s);
 }
 
-
 @keyframes hero-line-in {
-  to { transform: translateY(0); }
+  to {
+    transform: translateY(0);
+  }
 }
 
 /* Заголовок страницы: только для поиска и скринридеров */
@@ -406,7 +432,9 @@ img, video, iframe, svg {
 }
 
 @media (max-width: 640px) {
-  .hero { --hero-size: 10.6vw; }
+  .hero {
+    --hero-size: 10.6vw;
+  }
 }
 
 /* WebGL-версия манифеста поверх HTML-текста */
@@ -423,7 +451,9 @@ img, video, iframe, svg {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero__line-inner { transform: none; }
+  .hero__line-inner {
+    transform: none;
+  }
 }
 
 /* ---------- Содержимое секций ---------- */
@@ -587,11 +617,131 @@ img, video, iframe, svg {
 }
 
 /* ---------- Секция «Видео» ---------- */
-.videos {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(420px, 100%), 1fr));
-  gap: 40px 24px;
+/* Лента видео: крупный ролик в центре, соседи выглядывают */
+.reel {
   margin-top: 40px;
+}
+.reel__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.reel__groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reel__group {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.reel__group[aria-pressed="true"] {
+  border-color: var(--fg);
+  background: var(--fg);
+  color: var(--bg);
+}
+.reel__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.reel__count {
+  min-width: 64px;
+  color: var(--muted);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+.reel__arrow {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  background: none;
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 0.2s, opacity 0.2s;
+}
+.reel__arrow svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+}
+.reel__arrow:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+.reel__track {
+  --slide: min(900px, 66vw);
+  display: flex;
+  gap: clamp(14px, 2vw, 28px);
+  /* Лента во всю ширину экрана: соседи выглядывают до самого края */
+  margin: 28px calc(-1 * var(--gutter)) 0;
+  padding-inline: calc((100% + 2 * var(--gutter) - var(--slide)) / 2);
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  outline-offset: 6px;
+}
+.reel__track::-webkit-scrollbar {
+  display: none;
+}
+.reel__slide {
+  flex: 0 0 var(--slide);
+  scroll-snap-align: center;
+  opacity: 0.38;
+  transform: scale(0.94);
+  transform-origin: center top;
+  transition: opacity 0.5s, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reel__slide[data-active="true"] {
+  opacity: 1;
+  transform: none;
+}
+.reel__slide:not([data-active="true"]) .video-card__frame svg {
+  opacity: 0;
+}
+@media (hover: hover) {
+  .reel__group:hover,
+  .reel__arrow:not(:disabled):hover {
+    border-color: var(--fg);
+    color: var(--fg);
+  }
+  .reel__group[aria-pressed="true"]:hover {
+    color: var(--bg);
+  }
+  .reel__slide:not([data-active="true"]) {
+    cursor: pointer;
+  }
+}
+@media (max-width: 640px) {
+  .reel__track {
+    --slide: 82vw;
+  }
+  .reel__group {
+    padding: 7px 12px;
+    font-size: 13px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reel__slide {
+    transition: none;
+  }
 }
 .video-card {
   display: grid;
@@ -622,7 +772,9 @@ img, video, iframe, svg {
 .video-card__frame img {
   object-fit: cover;
   opacity: 0.8;
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s;
+  transition:
+    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s;
 }
 .video-card__frame svg {
   position: absolute;
@@ -645,5 +797,7 @@ img, video, iframe, svg {
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .video-card__frame img { transition: none; }
+  .video-card__frame img {
+    transition: none;
+  }
 }

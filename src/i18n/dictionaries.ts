@@ -36,7 +36,13 @@ export type Dictionary = {
   content: {
     work: { lead: string; groups: { artists: string; picture: string } };
     about: { paragraphs: string[]; facts: { big: string; text: string }[] };
-    contact: { lead: string; copy: string; copied: string; instagram: string; meta: string };
+    contact: {
+      lead: string;
+      copy: string;
+      copied: string;
+      instagram: string;
+      meta: string;
+    };
   };
   ui: {
     skipLink: string;
@@ -50,6 +56,10 @@ export type Dictionary = {
     audioSoon: string;
     seek: string;
     watchVideo: string;
+    videoGroups: { live: string; clips: string; picture: string };
+    previousVideo: string;
+    nextVideo: string;
+    videoReel: string;
     previous: string;
     next: string;
     carousel: string;
@@ -97,7 +107,8 @@ const ru: Dictionary = {
   sections: {
     home: {
       label: "Intro",
-      heading: "Winnerstorm — вокальный продюсер: запись, тюнинг, дизайн вокала",
+      heading:
+        "Winnerstorm — вокальный продюсер: запись, тюнинг, дизайн вокала",
       title: "Winnerstorm — вокальный продюсер: запись, тюнинг, дизайн вокала",
       description:
         "Вокальный продакшн для артистов: запись, тюнинг и правка, дизайн вокала, сведение и мастеринг. Посмотрите работы и узнайте цену.",
@@ -115,7 +126,8 @@ const ru: Dictionary = {
       label: "Видео",
       heading: "Видео",
       title: "Видео",
-      description: "Видео из студии: процесс создания треков, разборы продакшна, вокальные сессии.",
+      description:
+        "Видео из студии: процесс создания треков, разборы продакшна, вокальные сессии.",
       keywords: ["студия звукозаписи видео", "разбор продакшна", "making of"],
     },
     about: {
@@ -130,8 +142,12 @@ const ru: Dictionary = {
       label: "Контакты",
       heading: "Контакты",
       title: "Контакты",
-      description: "Расскажите о песне: демо или референсы, дедлайн, бюджет, если он есть.",
-      keywords: ["связаться с вокальным продюсером", "заказать вокальный продакшн"],
+      description:
+        "Расскажите о песне: демо или референсы, дедлайн, бюджет, если он есть.",
+      keywords: [
+        "связаться с вокальным продюсером",
+        "заказать вокальный продакшн",
+      ],
     },
   },
   content: {
@@ -171,6 +187,14 @@ const ru: Dictionary = {
     audioSoon: "Аудио скоро появится",
     seek: "Перемотка",
     watchVideo: "Смотреть видео",
+    videoGroups: {
+      live: "Живые выступления",
+      clips: "Клипы",
+      picture: "Музыка к картинке",
+    },
+    previousVideo: "Предыдущее видео",
+    nextVideo: "Следующее видео",
+    videoReel: "Лента видео, листать стрелками",
     previous: "Предыдущая работа",
     next: "Следующая работа",
     carousel: "Карусель работ, листать стрелками",
@@ -235,7 +259,8 @@ const en: Dictionary = {
       label: "Video",
       heading: "Video",
       title: "Video",
-      description: "Studio videos: how tracks are made, production breakdowns, vocal sessions.",
+      description:
+        "Studio videos: how tracks are made, production breakdowns, vocal sessions.",
       keywords: ["studio session", "production breakdown", "making of"],
     },
     about: {
@@ -250,7 +275,8 @@ const en: Dictionary = {
       label: "Contact",
       heading: "Contact",
       title: "Contact",
-      description: "Tell me about your song: a demo or references, deadline, budget if you have one.",
+      description:
+        "Tell me about your song: a demo or references, deadline, budget if you have one.",
       keywords: ["contact vocal producer", "book a vocal producer"],
     },
   },
@@ -291,6 +317,14 @@ const en: Dictionary = {
     audioSoon: "Audio coming soon",
     seek: "Seek",
     watchVideo: "Watch video",
+    videoGroups: {
+      live: "Live",
+      clips: "Music videos",
+      picture: "Score for picture",
+    },
+    previousVideo: "Previous video",
+    nextVideo: "Next video",
+    videoReel: "Video reel, use arrow keys",
     previous: "Previous work",
     next: "Next work",
     carousel: "Work carousel, use arrow keys",

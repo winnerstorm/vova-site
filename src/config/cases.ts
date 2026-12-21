@@ -10,7 +10,11 @@ import type { Localized } from "@/i18n/config";
 
 export type CaseVideo =
   | { type: "youtube"; id: string }
-  | { type: "file"; src: string; /** Убрать из плеера кнопку скачивания и меню правой кнопки */ noDownload?: boolean };
+  | {
+      type: "file";
+      src: string;
+      /** Убрать из плеера кнопку скачивания и меню правой кнопки */ noDownload?: boolean;
+    };
 
 export type Case = {
   slug: string;
@@ -57,14 +61,6 @@ export const cases: Case[] = [
     cover: "/covers/hyde-kawin-cage-of-my-mind.jpg",
   },
   {
-    slug: "maraa-hypno-live",
-    group: "artists",
-    artist: "maraa",
-    title: "Hypno (Live)",
-    roles: { en: ["Production"], ru: ["Продакшн"] },
-    video: { type: "file", src: "/video/maraa-hypno-live.mp4" },
-  },
-  {
     slug: "katya-panterrra-ya-ne-ta",
     group: "artists",
     artist: "Катя Panterrra",
@@ -79,8 +75,20 @@ export const cases: Case[] = [
     artist: "Катя Panterrra",
     title: "Русская печаль (Live)",
     roles: {
-      en: ["Music", "Vocal arrangement", "Acoustic guitar", "Mixing", "Backing vocals"],
-      ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
+      en: [
+        "Music",
+        "Vocal arrangement",
+        "Acoustic guitar",
+        "Mixing",
+        "Backing vocals",
+      ],
+      ru: [
+        "Музыка",
+        "Вокальная аранжировка",
+        "Акустическая гитара",
+        "Сведение",
+        "Бэк-вокал",
+      ],
     },
     video: { type: "youtube", id: "-qf8_S0GaBs" },
     cover: "/covers/katya-panterrra-russkaya-pechal.jpg",
@@ -99,7 +107,10 @@ export const cases: Case[] = [
     group: "picture",
     artist: "Indie game",
     title: "Pitch Trailer Score",
-    roles: { en: ["Original score", "Mixing"], ru: ["Оригинальная музыка", "Сведение"] },
+    roles: {
+      en: ["Original score", "Mixing"],
+      ru: ["Оригинальная музыка", "Сведение"],
+    },
     video: { type: "file", src: "/video/indie-game-pitch-trailer-score.mp4" },
   },
   {
@@ -146,10 +157,14 @@ export const cases: Case[] = [
     group: "artists",
     artist: "vaarka",
     title: "Unreleased (Live)",
-    roles: { en: ["Recording", "Mixing", "Guitar"], ru: ["Запись", "Сведение", "Гитара"] },
+    roles: {
+      en: ["Recording", "Mixing", "Guitar"],
+      ru: ["Запись", "Сведение", "Гитара"],
+    },
     cover: "/covers/vaarka-unreleased-live.jpg",
     video: { type: "file", src: "/video/vaarka-unreleased-live.mp4" },
   },
+
 ];
 
 type VideoCase = Case & { video: CaseVideo };
@@ -160,10 +175,35 @@ export const videoPoster = (c: Case) => `/video/${c.slug}.jpg`;
 
 /** Кейсы с роликом — секция «Видео»; остальные — карусель. */
 export const videoCases = cases.filter(isVideoCase);
-export const carouselCases = cases.filter((c) => !isVideoCase(c) && !c.unlisted);
+
+/** Категории раздела «Видео»; порядок внутри — как здесь. */
+export const videoGroups = (
+  [
+    {
+      key: "live",
+      slugs: [
+        "katya-panterrra-russkaya-pechal",
+        "vaarka-unreleased-live",
+        "katya-panterrra-tam-daleko",
+      ],
+    },
+    { key: "clips", slugs: ["maraa-again"] },
+    {
+      key: "picture",
+      slugs: ["indie-game-pitch-trailer-score", "observation"],
+    },
+  ] as const
+).map((g) => ({
+  key: g.key,
+  cases: g.slugs.flatMap((slug) => videoCases.filter((c) => c.slug === slug)),
+}));
+export const carouselCases = cases.filter(
+  (c) => !isVideoCase(c) && !c.unlisted,
+);
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
 
 /** «Артист — Название. Роль · Роль» — описание кейса для meta и schema.org. */
 export const caseSummary = (c: Case, locale: keyof Localized<unknown>) =>
-  c.summary?.[locale] ?? `${c.artist} — ${c.title}. ${c.roles[locale].join(" · ")}`;
+  c.summary?.[locale] ??
+  `${c.artist} — ${c.title}. ${c.roles[locale].join(" · ")}`;
