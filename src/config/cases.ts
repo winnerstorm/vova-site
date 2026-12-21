@@ -61,6 +61,17 @@ export const cases: Case[] = [
     cover: "/covers/hyde-kawin-cage-of-my-mind.jpg",
   },
   {
+    slug: "hyde-kawin-cage-of-my-mind-mood",
+    group: "artists",
+    artist: "Hyde Kawin",
+    title: "Cage of My Mind (Mood video)",
+    roles: {
+      en: ["Production", "Vocal production", "Mixing", "Mastering"],
+      ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
+    },
+    video: { type: "file", src: "/video/hyde-kawin-cage-of-my-mind-mood.mp4" },
+  },
+  {
     slug: "katya-panterrra-ya-ne-ta",
     group: "artists",
     artist: "Катя Panterrra",
@@ -173,7 +184,6 @@ export const cases: Case[] = [
     // Сцена с луной 0:07–1:13, без кнопки скачивания
     video: { type: "file", src: "/video/observation.mp4", noDownload: true },
   },
-
 ];
 
 type VideoCase = Case & { video: CaseVideo };
@@ -196,7 +206,7 @@ export const videoGroups = (
         "katya-panterrra-tam-daleko",
       ],
     },
-    { key: "clips", slugs: ["maraa-again"] },
+    { key: "clips", slugs: ["hyde-kawin-cage-of-my-mind-mood", "maraa-again"] },
     {
       key: "picture",
       slugs: ["indie-game-pitch-trailer-score", "observation"],
