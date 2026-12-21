@@ -159,8 +159,10 @@ export const cases: Case[] = [
     group: "artists",
     artist: "Serji Shu",
     title: "Летний дождь",
-    // TODO: роль уточнить
-    roles: { en: ["Production"], ru: ["Продакшн"] },
+    roles: {
+      en: ["Production", "Vocal production"],
+      ru: ["Продакшн", "Вокальный продакшн"],
+    },
     video: { type: "youtube", id: "poJdSZghVhU" },
   },
   {
