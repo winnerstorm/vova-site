@@ -17,6 +17,9 @@ export function ContactSection({ locale }: { locale: Locale }) {
         <a className="contact__link" href={site.social.instagram} rel="me noopener" target="_blank">
           {instagram}
         </a>
+        <a className="contact__link" href={site.social.telegram} rel="me noopener" target="_blank">
+          Telegram
+        </a>
       </div>
       <p className="contact__meta">{meta}</p>
     </div>

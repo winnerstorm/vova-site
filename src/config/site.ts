@@ -15,7 +15,7 @@ export const site = {
   social: {
     instagram: "https://www.instagram.com/winnerstormtheproducer/",
     youtube: "",
-    telegram: "",
+    telegram: "https://t.me/Winnerstorm",
     spotify: "",
     soundcloud: "",
     tiktok: "",

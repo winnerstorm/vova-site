@@ -86,20 +86,8 @@ export const cases: Case[] = [
     artist: "Катя Panterrra",
     title: "Русская печаль (Live)",
     roles: {
-      en: [
-        "Music",
-        "Vocal arrangement",
-        "Acoustic guitar",
-        "Mixing",
-        "Backing vocals",
-      ],
-      ru: [
-        "Музыка",
-        "Вокальная аранжировка",
-        "Акустическая гитара",
-        "Сведение",
-        "Бэк-вокал",
-      ],
+      en: ["Music", "Vocal arrangement", "Acoustic guitar", "Mixing", "Backing vocals"],
+      ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
     },
     video: { type: "youtube", id: "-qf8_S0GaBs" },
     cover: "/covers/katya-panterrra-russkaya-pechal.jpg",
@@ -199,16 +187,14 @@ export const videoCases = cases.filter(isVideoCase);
 export const videoGroups = (
   [
     {
-      key: "live",
+      key: "music",
       slugs: [
         "katya-panterrra-russkaya-pechal",
         "vaarka-unreleased-live",
         "katya-panterrra-tam-daleko",
+        "hyde-kawin-cage-of-my-mind-mood",
+        "maraa-again",
       ],
-    },
-    {
-      key: "clips",
-      slugs: ["hyde-kawin-cage-of-my-mind-mood", "maraa-again"],
     },
     {
       key: "picture",
@@ -219,13 +205,10 @@ export const videoGroups = (
   key: g.key,
   cases: g.slugs.flatMap((slug) => videoCases.filter((c) => c.slug === slug)),
 }));
-export const carouselCases = cases.filter(
-  (c) => !isVideoCase(c) && !c.unlisted,
-);
+export const carouselCases = cases.filter((c) => !isVideoCase(c) && !c.unlisted);
 
 export const getCase = (slug: string) => cases.find((c) => c.slug === slug);
 
 /** «Артист — Название. Роль · Роль» — описание кейса для meta и schema.org. */
 export const caseSummary = (c: Case, locale: keyof Localized<unknown>) =>
-  c.summary?.[locale] ??
-  `${c.artist} — ${c.title}. ${c.roles[locale].join(" · ")}`;
+  c.summary?.[locale] ?? `${c.artist} — ${c.title}. ${c.roles[locale].join(" · ")}`;
