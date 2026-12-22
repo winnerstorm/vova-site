@@ -1,4 +1,4 @@
-:HL["/_next/static/chunks/2ln_cwlc3hfpi.css","style"]
+:HL["/_next/static/chunks/3moxwz0zv4rd-.css","style"]
 :HL["/_next/static/media/9f335dd69ee309ab-s.p.1nvgvt898x1r-.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/c7259b952a5daab5-s.p.1964k3w-tqaah.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/chunks/1a34ob12-iupj.css","style"]
@@ -6,4 +6,4 @@
 3:[["children",{"s":{"n":"slug","t":"d","k":"katya-panterrra-russkaya-pechal","s":[]},"h":65632,"c":"$Q4"}]]
 2:[["children",{"s":"work","h":131168,"c":"$Q3"}]]
 1:[["children",{"s":"(en)","h":131184,"c":"$Q2"}]]
-0:{"b":"jav_AB3vlTL5ZYgthzEge","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
+0:{"b":"8pwK5NPHN-EDlULBW-QNv","t":{"t":{"s":"","h":131152,"c":"$Q1"}}}
