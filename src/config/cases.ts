@@ -143,6 +143,17 @@ export const cases: Case[] = [
     cover: "/covers/katya-panterrra-tam-daleko.jpg",
   },
   {
+    slug: "maraa-gave-it-my-all",
+    group: "artists",
+    artist: "maraa",
+    title: "Gave It My All",
+    roles: {
+      en: ["Production", "Vocal production", "Mixing", "Mastering"],
+      ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
+    },
+    video: { type: "file", src: "/video/maraa-gave-it-my-all.mp4" },
+  },
+  {
     slug: "maraa-again",
     group: "artists",
     artist: "maraa",
@@ -189,6 +200,7 @@ export const videoGroups = (
     {
       key: "music",
       slugs: [
+        "maraa-gave-it-my-all",
         "katya-panterrra-russkaya-pechal",
         "vaarka-unreleased-live",
         "katya-panterrra-tam-daleko",
