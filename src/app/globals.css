@@ -711,6 +711,28 @@ svg {
     transform: translateY(8px);
   }
 }
+/* Компьютер: ряд с раскрытой плиткой растёт ровно на столько, на сколько ужимается прежний.
+   Высота колонки постоянна, и плитка не уезжает из-под курсора */
+@media (min-width: 640.02px) {
+  .videos__col {
+    container-type: inline-size;
+  }
+  .vtiles {
+    --poster: calc((100cqw - 8px) * 2.6 / 3.6 * 9 / 16);
+    height: 150px;
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vtiles:has(.is-open) {
+    height: calc(var(--poster) + 190px);
+  }
+  .vtile {
+    min-height: 0;
+  }
+  .vtile.is-open .video-card__frame {
+    height: var(--poster);
+    aspect-ratio: auto;
+  }
+}
 /* Телефон: ряд во всю ширину экрана, листается пальцем. Высота карточек одна и та же,
    поэтому страница не прыгает: у раскрытой картинка поднимается и открывает текст */
 @media (max-width: 640px) {
@@ -769,6 +791,7 @@ svg {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .vtiles,
   .vtile,
   .vtile.is-open,
   .vtile .video-card__frame,
