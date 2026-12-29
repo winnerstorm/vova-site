@@ -619,7 +619,7 @@ svg {
 }
 
 /* Плитки: раскрытая — светлая карточка, соседняя ужимается до картинки с подписью */
-.vstrip {
+.vmosaic {
   display: grid;
   gap: 8px;
 }
@@ -649,6 +649,18 @@ svg {
   opacity: 0.5;
 }
 .vtile .video-card__frame svg {
+  opacity: 0;
+}
+/* Подпись закрытой плитки не спорит с надписями на обложке */
+.vtile .video-card__frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 20%, rgb(12 12 11 / 0.92) 75%);
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+.vtile.is-open .video-card__frame::after {
   opacity: 0;
 }
 .vtile__info {
@@ -711,91 +723,67 @@ svg {
     transform: translateY(8px);
   }
 }
-/* Компьютер: ряд с раскрытой плиткой растёт ровно на столько, на сколько ужимается прежний.
-   Высота колонки постоянна, и плитка не уезжает из-под курсора */
-@media (min-width: 640.02px) {
-  .videos__col {
-    container-type: inline-size;
+/* Ряд с раскрытой плиткой растёт ровно на столько, на сколько ужимается прежний:
+   высота мозаики постоянна, плитка не уезжает из-под курсора, страница не прыгает */
+.videos__col {
+  container-type: inline-size;
+}
+.vtiles {
+  --gap: 8px;
+  --row: 150px;
+  --info: 190px;
+  --open: 2.6; /* во сколько раз раскрытая шире соседней */
+  --poster: calc((100cqw - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
+  height: var(--row);
+  gap: var(--gap);
+  transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.vtiles:has(.is-open) {
+  height: calc(var(--poster) + var(--info));
+}
+.vtile {
+  min-height: 0;
+}
+.vtile.is-open {
+  flex-grow: var(--open);
+}
+.vtile.is-open .video-card__frame {
+  height: var(--poster);
+  aspect-ratio: auto;
+}
+/* Телефон: та же мозаика плотнее, без скруглений, закрытые ряды делятся неровно */
+@media (max-width: 640px) {
+  .vmosaic {
+    gap: 4px;
   }
   .vtiles {
-    --poster: calc((100cqw - 8px) * 2.6 / 3.6 * 9 / 16);
-    height: 150px;
-    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    --gap: 4px;
+    --row: 124px;
+    --info: 206px;
+    --open: 3;
   }
-  .vtiles:has(.is-open) {
-    height: calc(var(--poster) + 190px);
+  .vtiles:not(:has(.is-open)):nth-child(odd) .vtile:first-child,
+  .vtiles:not(:has(.is-open)):nth-child(even) .vtile:last-child {
+    flex-grow: 1.6;
   }
   .vtile {
-    min-height: 0;
+    border-radius: 0;
   }
-  .vtile.is-open .video-card__frame {
-    height: var(--poster);
-    aspect-ratio: auto;
+  .vtile:not(.is-open) .vtile__info {
+    padding: 8px;
   }
-}
-/* Телефон: ряд во всю ширину экрана, листается пальцем. Высота карточек одна и та же,
-   поэтому страница не прыгает: у раскрытой картинка поднимается и открывает текст */
-@media (max-width: 640px) {
-  .vstrip {
-    --w: 78vw;
-    --poster: calc(var(--w) * 9 / 16);
-    gap: 10px;
-    display: flex;
-    margin-inline: calc(var(--gutter) * -1);
-    padding-inline: calc((100vw - var(--w)) / 2);
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
+  .vtile:not(.is-open) .vtile__info .case__meta {
+    font-size: 10px;
   }
-  .vstrip::-webkit-scrollbar {
-    display: none;
-  }
-  .vtiles {
-    display: contents;
-  }
-  .vtile,
-  .vtile.is-open {
-    display: block;
-    flex: 0 0 var(--w);
-    height: calc(var(--poster) + 196px);
-    border-radius: 12px;
-    scroll-snap-align: center;
-    transform: scale(0.93);
-    transition:
-      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
-      background-color 0.3s;
-  }
-  .vtile.is-open {
-    transform: none;
-  }
-  .vtile .video-card__frame,
-  .vtile.is-open .video-card__frame {
-    position: absolute;
-    inset: 0 0 auto;
-    height: 100%;
-    aspect-ratio: auto;
-    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  .vtile.is-open .video-card__frame {
-    height: var(--poster);
-  }
-  .vtile__info {
-    padding: 16px;
-  }
-  .vtile__info .works__title {
-    font-size: 20px;
-  }
-  .vtile.is-open .vtile__info {
-    position: absolute;
-    inset: var(--poster) 0 auto;
+  .vtile:not(.is-open) .vtile__info .works__title {
+    font-size: 13px;
+    line-height: 1.2;
   }
 }
 @media (prefers-reduced-motion: reduce) {
   .vtiles,
   .vtile,
-  .vtile.is-open,
-  .vtile .video-card__frame,
-  .vtile.is-open .video-card__frame {
+  .vtile.is-open {
     transition: none;
   }
   .vtile.is-open .vtile__info > span,

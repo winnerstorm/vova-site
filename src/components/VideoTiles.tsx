@@ -15,79 +15,60 @@ export type VideoTile = {
   href: string;
 };
 
-/** Та же граница, что у телефонной раскладки .vstrip в globals.css */
+/** Та же граница, что у телефонной раскладки в globals.css */
 const PHONE = "(max-width: 640px)";
 
 /**
- * Ролики раскрывающимися карточками; текст появляется построчно, играет только раскрытая.
- * Компьютер: плитки по две в ряд, раскрывается та, что под курсором, соседняя ужимается.
- * Телефон: ряд, который листают пальцем; раскрывается та, что в центре.
+ * Ролики мозаикой, по две плитки в ряд. Одна всегда раскрыта в светлую карточку, соседние
+ * ужимаются; высота мозаики постоянна. Текст появляется построчно, играет только раскрытая.
+ * Компьютер: раскрывается плитка под курсором.
+ * Телефон: плитки раскрываются по очереди, пока мозаика едет по экрану, или по тапу.
  */
 export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string }) {
   const [active, setActive] = useState<string | undefined>(tiles[0]?.slug);
-  const strip = useRef<HTMLDivElement>(null);
+  const mosaic = useRef<HTMLDivElement>(null);
+  /** Плитку выбрали тапом: прокрутка её не меняет, пока мозаика не уйдёт с экрана */
+  const picked = useRef(false);
   const rows = Array.from({ length: Math.ceil(tiles.length / 2) }, (_, i) =>
     tiles.slice(i * 2, i * 2 + 2),
   );
 
   useEffect(() => {
-    const el = strip.current;
+    const el = mosaic.current;
     if (!el) return;
     const phone = matchMedia(PHONE);
     let raf = 0;
-    let seen = false;
 
-    const pick = () => {
+    const update = () => {
       raf = 0;
-      if (!phone.matches || !seen) return;
-      const middle = el.getBoundingClientRect().left + el.clientWidth / 2;
-      let best: HTMLElement | undefined;
-      let min = Infinity;
-      el.querySelectorAll<HTMLElement>(".vtile").forEach((tile) => {
-        const r = tile.getBoundingClientRect();
-        const d = Math.abs(r.left + r.width / 2 - middle);
-        if (d < min) [min, best] = [d, tile];
-      });
-      if (!best) return;
-      // Уехали от играющего ролика — он закрывается
-      const player = el.querySelector("video, iframe");
-      if (player && !best.contains(player)) {
-        window.dispatchEvent(new CustomEvent("video-open", { detail: "" }));
-      }
-      setActive(best.dataset.slug);
+      if (!phone.matches) return;
+      const { top, bottom } = el.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (bottom < 0 || top > vh) picked.current = false;
+      if (picked.current || el.querySelector("video, iframe")) return;
+      // Змейкой: слева, справа, слева… Единственный ряд — обе плитки по очереди.
+      // Шаг считается от края мозаики, а не от плиток: их движение на выбор не влияет
+      const lines = [...el.children];
+      const steps =
+        lines.length > 1
+          ? lines.map((l, i) => l.children[i % l.children.length])
+          : [...lines[0].children];
+      const progress = (vh * 0.6 - top) / (vh * 0.7);
+      const step = Math.min(Math.max(Math.floor(progress * steps.length), 0), steps.length - 1);
+      setActive((steps[step] as HTMLElement).dataset.slug);
     };
     const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(pick);
+      if (!raf) raf = requestAnimationFrame(update);
     };
-    // Первая карточка раскрывается на глазах — когда ряд показался на экране
-    const visible = new IntersectionObserver(
-      ([entry]) => {
-        if (!phone.matches || seen) return;
-        if (entry.isIntersecting) {
-          seen = true;
-          pick();
-        } else setActive(undefined);
-      },
-      { threshold: 0.6 },
-    );
-    visible.observe(el);
-    el.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
     return () => {
       cancelAnimationFrame(raf);
-      visible.disconnect();
-      el.removeEventListener("scroll", onScroll);
+      window.removeEventListener("scroll", onScroll);
     };
   }, []);
 
-  function open(slug: string, tile: HTMLElement) {
-    const el = strip.current;
-    if (!el || !matchMedia(PHONE).matches) return setActive(slug);
-    const [a, b] = [el.getBoundingClientRect(), tile.getBoundingClientRect()];
-    el.scrollBy({ left: b.left + b.width / 2 - a.left - a.width / 2, behavior: "smooth" });
-  }
-
   return (
-    <div ref={strip} className="vstrip">
+    <div ref={mosaic} className="vmosaic">
       {rows.map((row) => (
         <div key={row[0].slug} className="vtiles">
           {row.map((tile) => {
@@ -99,7 +80,7 @@ export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string
                 className={isOpen ? "video-card vtile is-open" : "video-card vtile"}
                 // Пока ролик играет, наведение ничего не переключает — плитка не уезжает из-под него
                 onPointerEnter={(e) => {
-                  if (e.pointerType !== "mouse" || matchMedia(PHONE).matches) return;
+                  if (e.pointerType !== "mouse") return;
                   if (document.querySelector(".videos video, .videos iframe")) return;
                   setActive(tile.slug);
                 }}
@@ -107,7 +88,8 @@ export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string
                   if (isOpen) return;
                   e.preventDefault();
                   e.stopPropagation();
-                  open(tile.slug, e.currentTarget);
+                  picked.current = true;
+                  setActive(tile.slug);
                 }}
               >
                 <VideoCard
@@ -119,9 +101,7 @@ export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string
                 <Link
                   href={tile.href}
                   className="works__link vtile__info"
-                  onFocus={() => {
-                    if (!matchMedia(PHONE).matches) setActive(tile.slug);
-                  }}
+                  onFocus={() => setActive(tile.slug)}
                 >
                   <span className="case__meta">{tile.artist}</span>
                   <span className="works__title">{tile.title}</span>
