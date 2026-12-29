@@ -598,16 +598,18 @@ svg {
 /* Лента видео: крупный ролик в центре, соседи выглядывают */
 .videos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
   align-items: start;
   gap: 56px 32px;
   margin-top: 40px;
 }
 .videos__col {
   display: grid;
-  gap: 32px;
+  gap: 8px;
+  min-width: 0;
 }
 .videos__title {
+  margin-bottom: 8px;
   padding-bottom: 12px;
   border-bottom: 1px solid var(--line);
   font-size: 13px;
@@ -615,10 +617,118 @@ svg {
   text-transform: uppercase;
   color: var(--muted);
 }
-.video-card {
+
+/* Плитки: раскрытая — светлая карточка, соседняя ужимается до картинки с подписью */
+.vtiles {
+  display: flex;
+  gap: 8px;
+}
+.vtile {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 150px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #151514;
+  cursor: pointer;
+  transition:
+    flex-grow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s;
+}
+.vtile .video-card__frame {
+  position: absolute;
+  inset: 0;
+  aspect-ratio: auto;
+}
+.vtile .video-card__frame img {
+  opacity: 0.5;
+}
+.vtile .video-card__frame svg {
+  opacity: 0;
+}
+.vtile__info {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 10px 12px;
+  overflow: hidden;
+}
+.vtile__info .works__title {
+  font-size: 17px;
+  font-weight: 400;
+}
+.vtile__roles {
+  display: none;
+}
+
+.vtile.is-open {
+  flex-grow: 2.6;
   display: grid;
+  gap: 0;
   align-content: start;
-  gap: 14px;
+  background: #e5e3dc;
+  color: #0c0c0b;
+  cursor: auto;
+}
+.vtile.is-open .video-card__frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.vtile.is-open .video-card__frame img {
+  opacity: 1;
+}
+.vtile.is-open .video-card__frame svg {
+  opacity: 1;
+}
+.vtile.is-open .vtile__info {
+  position: static;
+  padding: 14px 16px 18px;
+}
+.vtile.is-open .vtile__info .case__meta {
+  color: #55534e;
+}
+.vtile.is-open .vtile__roles {
+  display: grid;
+  gap: 2px;
+  margin-top: 8px;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12px;
+}
+.vtile.is-open .vtile__info > span,
+.vtile.is-open .vtile__roles > span {
+  animation: vtile-line 0.4s calc(0.2s + var(--i, 0) * 0.09s) both;
+}
+.vtile.is-open .vtile__roles > span::before {
+  content: "→ ";
+}
+@keyframes vtile-line {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+/* Телефон: раскрытая плитка — на всю ширину, соседняя уходит под неё */
+@media (max-width: 640px) {
+  .vtiles {
+    flex-wrap: wrap;
+  }
+  .vtile {
+    flex-basis: calc(50% - 4px);
+    min-height: 120px;
+  }
+  .vtile.is-open {
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vtile {
+    transition: none;
+  }
+  .vtile.is-open .vtile__info > span,
+  .vtile.is-open .vtile__roles > span {
+    animation: none;
+  }
 }
 .video-card__frame {
   aspect-ratio: 16 / 9;
