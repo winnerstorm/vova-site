@@ -619,6 +619,10 @@ svg {
 }
 
 /* Плитки: раскрытая — светлая карточка, соседняя ужимается до картинки с подписью */
+.vstrip {
+  display: grid;
+  gap: 8px;
+}
 .vtiles {
   display: flex;
   gap: 8px;
@@ -707,22 +711,68 @@ svg {
     transform: translateY(8px);
   }
 }
-/* Телефон: раскрытая плитка — на всю ширину, соседняя уходит под неё */
+/* Телефон: ряд во всю ширину экрана, листается пальцем. Высота карточек одна и та же,
+   поэтому страница не прыгает: у раскрытой картинка поднимается и открывает текст */
 @media (max-width: 640px) {
-  .vtiles {
-    flex-wrap: wrap;
+  .vstrip {
+    --w: 78vw;
+    --poster: calc(var(--w) * 9 / 16);
+    gap: 10px;
+    display: flex;
+    margin-inline: calc(var(--gutter) * -1);
+    padding-inline: calc((100vw - var(--w)) / 2);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
   }
-  .vtile {
-    flex-basis: calc(50% - 4px);
-    min-height: 120px;
+  .vstrip::-webkit-scrollbar {
+    display: none;
+  }
+  .vtiles {
+    display: contents;
+  }
+  .vtile,
+  .vtile.is-open {
+    display: block;
+    flex: 0 0 var(--w);
+    height: calc(var(--poster) + 196px);
+    border-radius: 12px;
+    scroll-snap-align: center;
+    transform: scale(0.93);
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      background-color 0.3s;
   }
   .vtile.is-open {
-    flex-basis: 100%;
-    order: -1;
+    transform: none;
+  }
+  .vtile .video-card__frame,
+  .vtile.is-open .video-card__frame {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 100%;
+    aspect-ratio: auto;
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .vtile.is-open .video-card__frame {
+    height: var(--poster);
+  }
+  .vtile__info {
+    padding: 16px;
+  }
+  .vtile__info .works__title {
+    font-size: 20px;
+  }
+  .vtile.is-open .vtile__info {
+    position: absolute;
+    inset: var(--poster) 0 auto;
   }
 }
 @media (prefers-reduced-motion: reduce) {
-  .vtile {
+  .vtile,
+  .vtile.is-open,
+  .vtile .video-card__frame,
+  .vtile.is-open .video-card__frame {
     transition: none;
   }
   .vtile.is-open .vtile__info > span,
