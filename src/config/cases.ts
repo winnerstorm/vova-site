@@ -52,6 +52,19 @@ export const cases: Case[] = [
     cover: "/covers/maraa-gave-it-my-all.jpg",
   },
   {
+    // Клип этой песни — отдельный кейс everthe8-run
+    slug: "everthe8-run-song",
+    group: "artists",
+    artist: "Everthe8",
+    title: "RUN",
+    roles: {
+      en: ["Co-writer", "Piano, synths"],
+      ru: ["Соавтор музыки", "Пиано, синтезаторы"],
+    },
+    audio: "/audio/everthe8-run.mp3",
+    cover: "/covers/everthe8-run.jpg",
+  },
+  {
     slug: "maraa-jc",
     group: "artists",
     artist: "maraa",
