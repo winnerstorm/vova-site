@@ -26,7 +26,13 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
       <div className="hero__sticky">
         <div className="hero__photo" aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/images/hero-portrait.jpg" alt="" width={1126} height={2000} fetchPriority="high" />
+          <img
+            src="/images/hero-portrait.jpg"
+            alt=""
+            width={1126}
+            height={2000}
+            fetchPriority="high"
+          />
         </div>
         <div className="hero__text">
           <p className="hero__manifesto">
