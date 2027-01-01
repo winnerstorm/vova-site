@@ -598,20 +598,19 @@ svg {
 /* Лента видео: крупный ролик в центре, соседи выглядывают */
 .videos {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr));
-  align-items: start;
-  gap: 56px 32px;
-  margin-top: 40px;
+  gap: 48px 4px;
+  margin: 40px calc(var(--gutter) * -1) 0;
+}
+@media (min-width: 900px) {
+  .videos {
+    grid-template-columns: 1fr 1fr;
+  }
 }
 .videos__col {
-  display: grid;
-  gap: 8px;
   min-width: 0;
 }
 .videos__title {
-  margin-bottom: 8px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid var(--line);
+  padding: 0 var(--gutter) 14px;
   font-size: 13px;
   letter-spacing: 0.12em;
   text-transform: uppercase;
@@ -621,11 +620,11 @@ svg {
 /* Плитки: раскрытая — светлая карточка, соседняя ужимается до картинки с подписью */
 .vmosaic {
   display: grid;
-  gap: 8px;
+  gap: var(--gap);
 }
 .vtiles {
   display: flex;
-  gap: 8px;
+  gap: var(--gap);
 }
 .vtile {
   position: relative;
@@ -633,7 +632,6 @@ svg {
   min-width: 0;
   min-height: 150px;
   overflow: hidden;
-  border-radius: 6px;
   background: #151514;
   cursor: pointer;
   transition:
@@ -646,7 +644,7 @@ svg {
   aspect-ratio: auto;
 }
 .vtile .video-card__frame img {
-  opacity: 0.5;
+  opacity: 0.65;
 }
 .vtile .video-card__frame svg {
   opacity: 0;
@@ -656,7 +654,7 @@ svg {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(transparent 20%, rgb(12 12 11 / 0.92) 75%);
+  background: linear-gradient(transparent 30%, rgb(12 12 11 / 0.9));
   pointer-events: none;
   transition: opacity 0.3s;
 }
@@ -728,15 +726,21 @@ svg {
 .videos__col {
   container-type: inline-size;
 }
-.vtiles {
-  --gap: 8px;
-  --row: 150px;
+.vmosaic {
+  --gap: 4px;
+  --row: max(150px, 18cqw);
   --info: 190px;
   --open: 2.6; /* во сколько раз раскрытая шире соседней */
   --poster: calc((100cqw - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
+}
+.vtiles {
   height: var(--row);
-  gap: var(--gap);
   transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+/* Закрытые ряды делятся неровно */
+.vtiles:not(:has(.is-open)):nth-child(odd) .vtile:first-child,
+.vtiles:not(:has(.is-open)):nth-child(even) .vtile:last-child {
+  flex-grow: 1.6;
 }
 .vtiles:has(.is-open) {
   height: calc(var(--poster) + var(--info));
@@ -751,23 +755,34 @@ svg {
   height: var(--poster);
   aspect-ratio: auto;
 }
-/* Телефон: та же мозаика плотнее, без скруглений, закрытые ряды делятся неровно */
+/* Компьютер: справа два ролика друг над другом, высотой ровно как три ряда слева, —
+   мозаика закрывает весь экран без пустого угла */
+@media (min-width: 900px) {
+  .videos__col--picture .vtiles {
+    flex-direction: column;
+    height: calc(var(--poster) + var(--info) + (var(--row) + var(--gap)) * 2);
+  }
+  .videos__col--picture .vtile.is-open {
+    --info: 124px;
+  }
+  .videos__col--picture .vtile.is-open .video-card__frame {
+    position: absolute;
+    inset: 0 0 var(--info);
+    height: auto;
+  }
+  .videos__col--picture .vtile.is-open .vtile__info {
+    position: absolute;
+    inset: auto 0 0;
+    align-content: start;
+    height: var(--info);
+  }
+}
+/* Телефон: плотнее */
 @media (max-width: 640px) {
   .vmosaic {
-    gap: 4px;
-  }
-  .vtiles {
-    --gap: 4px;
     --row: 124px;
     --info: 206px;
     --open: 3;
-  }
-  .vtiles:not(:has(.is-open)):nth-child(odd) .vtile:first-child,
-  .vtiles:not(:has(.is-open)):nth-child(even) .vtile:last-child {
-    flex-grow: 1.6;
-  }
-  .vtile {
-    border-radius: 0;
   }
   .vtile:not(.is-open) .vtile__info {
     padding: 8px;
