@@ -170,6 +170,7 @@ export const cases: Case[] = [
       ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
     },
     video: { type: "file", src: "/video/maraa-gave-it-my-all.mp4" },
+    posterFocus: "50% 28%",
   },
   {
     slug: "maraa-again",
@@ -186,8 +187,8 @@ export const cases: Case[] = [
     artist: "Everthe8",
     title: "RUN",
     roles: {
-      en: ["Composer (with the artist)", "Keys"],
-      ru: ["Композитор (вместе с артистом)", "Клавиши"],
+      en: ["Co-writer", "Piano, synths"],
+      ru: ["Соавтор музыки", "Пиано, синтезаторы"],
     },
     video: { type: "youtube", id: "CgoVJg9vD8w" },
     posterFocus: "50% 15%",
@@ -231,8 +232,8 @@ export const videoGroups = (
     {
       key: "music",
       slugs: [
-        "everthe8-run",
         "maraa-gave-it-my-all",
+        "everthe8-run",
         "katya-panterrra-russkaya-pechal",
         "vaarka-unreleased-live",
         "katya-panterrra-tam-daleko",
