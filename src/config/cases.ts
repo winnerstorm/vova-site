@@ -37,6 +37,19 @@ export type Case = {
 
 export const cases: Case[] = [
   {
+    // Клип этой песни — отдельный кейс maraa-gave-it-my-all
+    slug: "maraa-gave-it-my-all-song",
+    group: "artists",
+    artist: "maraa",
+    title: "Gave It My All",
+    roles: {
+      en: ["Production", "Vocal production", "Mixing", "Mastering"],
+      ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
+    },
+    audio: "/audio/maraa-gave-it-my-all.mp3",
+    cover: "/covers/maraa-gave-it-my-all.jpg",
+  },
+  {
     slug: "maraa-jc",
     group: "artists",
     artist: "maraa",
