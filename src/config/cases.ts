@@ -106,7 +106,7 @@ export const cases: Case[] = [
       ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
     },
     video: { type: "youtube", id: "-qf8_S0GaBs" },
-    posterFocus: "76% 0%",
+    posterFocus: "67% 0%",
     cover: "/covers/katya-panterrra-russkaya-pechal.jpg",
   },
   {
