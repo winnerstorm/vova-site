@@ -338,6 +338,43 @@ svg {
   background: #0a0a0a;
 }
 
+/* Портрет под манифестом: затемнён, чтобы читались текст и меню, книзу уходит в фон */
+.hero__photo {
+  position: absolute;
+  inset: 0;
+}
+.hero__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 9%;
+  filter: brightness(0.5) contrast(1.1);
+}
+.hero__photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    rgb(10 10 10 / 0.75),
+    rgb(10 10 10 / 0.1) 30%,
+    rgb(10 10 10 / 0.35) 65%,
+    #0a0a0a
+  );
+}
+
+/* Широкий экран: вертикальное фото целиком по ширине, лицо над текстом, края уходят в чёрный */
+@media (min-aspect-ratio: 1/1) {
+  .hero__photo img {
+    width: auto;
+    height: 128%;
+    aspect-ratio: 9 / 16;
+    margin-inline: auto;
+    filter: brightness(0.6) contrast(1.15);
+    mask-image: linear-gradient(90deg, transparent, #000 32%, #000 68%, transparent);
+  }
+}
+
 /* Видео раскрывается из центра на весь экран */
 .hero__video {
   position: absolute;

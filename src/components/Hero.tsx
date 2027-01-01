@@ -7,7 +7,7 @@ import { HeroWarp } from "./HeroWarp";
 
 /**
  * Первый экран.
- * 1. Чёрный экран с манифестом (Playfair, узкий, заглавные).
+ * 1. Затемнённый портрет, поверх манифест (Playfair, узкий, заглавные).
  *    Появляется через WebGL-«варп» (HeroWarp → React Bits Warp Text), HTML-текст — для SEO и фолбэк.
  * 2. При скролле экран «раскрывается» в видео-презентацию на весь экран
  *    (прогресс скролла → CSS-переменная --p, см. HeroScroll).
@@ -24,6 +24,10 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
       className="section section--home hero"
     >
       <div className="hero__sticky">
+        <div className="hero__photo" aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/images/hero.jpg" alt="" width={720} height={1280} fetchPriority="high" />
+        </div>
         <div className="hero__video">
           {site.showreel.src ? (
             <video
