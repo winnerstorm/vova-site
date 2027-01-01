@@ -3,10 +3,16 @@
 import { useEffect, useId, useState } from "react";
 import type { CaseVideo } from "@/config/cases";
 
-type Props = { video: CaseVideo; name: string; poster: string; label: string };
+type Props = {
+  video: CaseVideo;
+  name: string;
+  poster: string;
+  focus?: string;
+  label: string;
+};
 
 /** Превью ролика; плеер (YouTube или файл) загружается только по нажатию. */
-export function VideoCard({ video, name, poster, label }: Props) {
+export function VideoCard({ video, name, poster, focus, label }: Props) {
   const [open, setOpen] = useState(false);
   const id = useId();
 
@@ -47,7 +53,14 @@ export function VideoCard({ video, name, poster, label }: Props) {
       ) : (
         <button type="button" aria-label={`${label}: ${name}`} onClick={show}>
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={poster} alt="" width={1280} height={720} loading="lazy" />
+          <img
+            src={poster}
+            alt=""
+            width={1280}
+            height={720}
+            loading="lazy"
+            style={{ objectPosition: focus }}
+          />
           <svg width="60" height="60" viewBox="0 0 60 60" aria-hidden="true">
             <circle cx="30" cy="30" r="29" />
             <path d="M25 20l16 10-16 10z" />

@@ -91,6 +91,7 @@ export function casePage(locale: Locale) {
                 video={c.video}
                 name={`${c.artist} — ${c.title}`}
                 poster={videoPoster(c)}
+                focus={c.posterFocus}
                 label={t.ui.watchVideo}
               />
             </div>

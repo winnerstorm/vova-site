@@ -24,6 +24,7 @@ export function VideoSection({ locale }: { locale: Locale }) {
               title: c.title,
               roles: c.roles[locale],
               poster: videoPoster(c),
+              focus: c.posterFocus,
               href: localizePath(locale, `/work/${c.slug}/`),
             }))}
           />

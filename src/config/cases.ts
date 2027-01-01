@@ -27,6 +27,8 @@ export type Case = {
   /** Описание для meta; без него собирается из артиста, названия и ролей */
   summary?: Localized<string>;
   video?: CaseVideo;
+  /** Что в превью ролика не обрезать (object-position); без него — центр */
+  posterFocus?: string;
   /** Квадратная обложка для карусели (путь от public/); без неё — сгенерированный свет */
   cover?: string;
   audio?: string;
@@ -83,6 +85,7 @@ export const cases: Case[] = [
       ru: ["Продакшн", "Вокальный продакшн", "Сведение", "Мастеринг"],
     },
     video: { type: "file", src: "/video/hyde-kawin-cage-of-my-mind-mood.mp4" },
+    posterFocus: "52% 8%",
   },
   {
     slug: "katya-panterrra-ya-ne-ta",
@@ -103,6 +106,7 @@ export const cases: Case[] = [
       ru: ["Музыка", "Вокальная аранжировка", "Акустическая гитара", "Сведение", "Бэк-вокал"],
     },
     video: { type: "youtube", id: "-qf8_S0GaBs" },
+    posterFocus: "76% 0%",
     cover: "/covers/katya-panterrra-russkaya-pechal.jpg",
   },
   {
@@ -153,6 +157,7 @@ export const cases: Case[] = [
       ru: ["Музыка", "Вокальная аранжировка", "Сведение", "Бэк-вокал"],
     },
     video: { type: "youtube", id: "dnRFk5Kgzxg" },
+    posterFocus: "30% 4%",
     cover: "/covers/katya-panterrra-tam-daleko.jpg",
   },
   {
@@ -186,6 +191,7 @@ export const cases: Case[] = [
     },
     cover: "/covers/vaarka-unreleased-live.jpg",
     video: { type: "file", src: "/video/vaarka-unreleased-live.mp4" },
+    posterFocus: "13% 16%",
   },
   {
     slug: "observation",

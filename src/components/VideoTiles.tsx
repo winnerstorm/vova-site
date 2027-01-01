@@ -12,6 +12,7 @@ export type VideoTile = {
   title: string;
   roles: string[];
   poster: string;
+  focus?: string;
   href: string;
 };
 
@@ -96,6 +97,7 @@ export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string
                   video={tile.video}
                   name={`${tile.artist}, ${tile.title}`}
                   poster={tile.poster}
+                  focus={tile.focus}
                   label={label}
                 />
                 <Link
