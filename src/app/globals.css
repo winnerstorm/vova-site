@@ -400,8 +400,14 @@ svg {
   place-items: center;
   padding: var(--header-h) var(--gutter);
   opacity: calc(1 - var(--p) * 2.4);
-  transform: translateY(calc(var(--p) * -30svh));
+  transform: translateY(calc(var(--drop, 0svh) + var(--p) * -30svh));
   pointer-events: none;
+}
+/* Широкий экран: текст чуть ниже центра, чтобы не закрывал подбородок */
+@media (min-aspect-ratio: 1/1) {
+  .hero__text {
+    --drop: 7svh;
+  }
 }
 
 /* Слово WORK: буквы по очереди выезжают из-под нижнего края своей маски */
