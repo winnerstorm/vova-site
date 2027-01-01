@@ -808,7 +808,7 @@ svg {
 @media (min-width: 900px) {
   .videos__col--picture .vtiles {
     flex-direction: column;
-    height: calc(var(--poster) + var(--info) + (var(--row) + var(--gap)) * 2);
+    height: calc(var(--poster) + var(--info) + (var(--row) + var(--gap)) * 3);
   }
   .videos__col--picture .vtile.is-open {
     --info: 124px;

@@ -181,6 +181,18 @@ export const cases: Case[] = [
     cover: "/covers/maraa-again.jpg",
   },
   {
+    slug: "everthe8-run",
+    group: "artists",
+    artist: "Everthe8",
+    title: "RUN",
+    roles: {
+      en: ["Composer (with the artist)", "Keys"],
+      ru: ["Композитор (вместе с артистом)", "Клавиши"],
+    },
+    video: { type: "youtube", id: "CgoVJg9vD8w" },
+    posterFocus: "50% 15%",
+  },
+  {
     slug: "vaarka-unreleased-live",
     group: "artists",
     artist: "vaarka",
@@ -219,6 +231,7 @@ export const videoGroups = (
     {
       key: "music",
       slugs: [
+        "everthe8-run",
         "maraa-gave-it-my-all",
         "katya-panterrra-russkaya-pechal",
         "vaarka-unreleased-live",
