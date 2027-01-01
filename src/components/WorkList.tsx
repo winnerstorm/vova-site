@@ -18,13 +18,12 @@ const carouselItems = (locale: Locale): WorkCarouselItem[] =>
     audio: c.audio,
   }));
 
-/** Секция «Кейсы»: вступление, карусель и список ссылок на страницы кейсов (SEO, скринридеры). */
+/** Секция «Кейсы»: карусель и список ссылок на страницы кейсов (SEO, скринридеры). */
 export function WorkList({ locale }: { locale: Locale }) {
   const t = getDictionary(locale);
 
   return (
     <div className="works">
-      <p className="lead">{t.content.work.lead}</p>
       <WorkCarousel items={carouselItems(locale)} labels={t.ui} />
       <div className="works__index">
         {GROUPS.map((group) => (

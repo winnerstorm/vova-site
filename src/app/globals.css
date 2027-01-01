@@ -404,7 +404,7 @@ svg {
   pointer-events: none;
 }
 
-/* Огромное WORK: буквы по очереди выезжают из-под нижнего края своей маски */
+/* Слово WORK: буквы по очереди выезжают из-под нижнего края своей маски */
 .hero__next {
   position: absolute;
   inset: auto 0 0;
@@ -415,7 +415,7 @@ svg {
   font-variation-settings:
     "opsz" 1200,
     "wdth" 87.5;
-  font-size: min(calc(138vw / var(--n)), 62svh);
+  font-size: clamp(84px, 17vw, 280px);
   line-height: 1;
   letter-spacing: -0.03em;
   color: var(--hero-ink);

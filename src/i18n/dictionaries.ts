@@ -33,7 +33,7 @@ export type Dictionary = {
   sections: Record<SectionId, SectionText>;
   /** Тексты содержимого секций */
   content: {
-    work: { lead: string; groups: { artists: string; picture: string } };
+    work: { groups: { artists: string; picture: string } };
     about: { paragraphs: string[] };
     contact: {
       lead: string;
@@ -141,7 +141,6 @@ const ru: Dictionary = {
   },
   content: {
     work: {
-      lead: "Вокал — моя специализация. Продакшн, сведение и мастеринг — под ключ.",
       groups: { artists: "Для артистов", picture: "К картинке" },
     },
     about: {
@@ -258,7 +257,6 @@ const en: Dictionary = {
   },
   content: {
     work: {
-      lead: "Vocals are my specialty. Production, mixing and mastering, start to finish.",
       groups: { artists: "For artists", picture: "For picture" },
     },
     about: {

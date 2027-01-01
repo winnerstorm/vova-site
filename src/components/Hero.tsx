@@ -8,7 +8,7 @@ import { HeroWarp } from "./HeroWarp";
  * 1. Затемнённый портрет, поверх манифест (Playfair, узкий, заглавные).
  *    Появляется через WebGL-«варп» (HeroWarp → React Bits Warp Text), HTML-текст — для SEO и фолбэк.
  * 2. При прокрутке манифест уезжает вверх, портрет темнеет, снизу по букве поднимается
- *    огромное WORK. Дальше слово уходит вместе с экраном, и сразу под ним карусель
+ *    слово WORK. Дальше слово уходит вместе с экраном, и сразу под ним карусель
  *    (прогресс прокрутки → CSS-переменная --p, см. HeroScroll).
  */
 export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
@@ -51,11 +51,7 @@ export function Hero({ locale, isH1 }: { locale: Locale; isH1: boolean }) {
         </div>
 
         {/* Сам заголовок секции — в #work, здесь только картинка из букв */}
-        <p
-          className="hero__next"
-          aria-hidden="true"
-          style={{ "--n": next.length } as React.CSSProperties}
-        >
+        <p className="hero__next" aria-hidden="true">
           {next.map((letter, i) => (
             <span key={i} className="hero__letter">
               <span style={{ "--i": i } as React.CSSProperties}>{letter}</span>
