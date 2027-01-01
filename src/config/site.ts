@@ -29,12 +29,6 @@ export const site = {
 
   themeColor: "#0c0c0b",
 
-  // Видео-презентация на первом экране. Пока src пустой — рисуется кольцо (HeroOrb).
-  // TODO: реальный шоурил (mp4 H.264, 1920×1080, без звука или со звуком — тогда добавить кнопку звука).
-  showreel: {
-    src: "",
-    poster: "",
-  } as { src: string; poster: string },
 } as const;
 
 export const sameAs = Object.values(site.social).filter(Boolean);

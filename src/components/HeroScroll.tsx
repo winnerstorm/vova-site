@@ -2,50 +2,43 @@
 
 import { useEffect } from "react";
 
-const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
-
 /**
- * Пишет прогресс скролла первого экрана в CSS-переменную --p (0 → 1 за первый экран прокрутки)
- * и запускает видео (если оно есть) только когда оно реально видно.
+ * Пишет прогресс прокрутки первого экрана в CSS-переменную --p: 0 — экран открыт,
+ * 1 — экран вот-вот уедет вверх. Значение догоняет прокрутку плавно, чтобы колесо мыши
+ * не двигало буквы рывками.
  */
 export function HeroScroll() {
   useEffect(() => {
     const section = document.querySelector<HTMLElement>(".hero");
-    const video = section?.querySelector("video");
     if (!section) return;
+    const instant = matchMedia("(prefers-reduced-motion: reduce)");
 
     let raf = 0;
-    let playing = false;
+    let last = 0;
+    let shown = -1;
 
-    const update = () => {
-      raf = 0;
-      const rect = section.getBoundingClientRect();
-      const vh = window.innerHeight;
-      const raw = Math.min(Math.max(-rect.top / vh, 0), 1);
-      section.style.setProperty("--p", easeInOut(raw).toFixed(4));
-
-      if (!video) return; // вместо шоурила — кольцо, см. HeroOrb
-      const shouldPlay = raw > 0.01 && rect.bottom > 0;
-      if (shouldPlay && !playing) {
-        playing = true;
-        video.play().catch(() => (playing = false));
-      } else if (!shouldPlay && playing) {
-        playing = false;
-        video.pause();
-      }
+    const tick = (now: number) => {
+      const { top, height } = section.getBoundingClientRect();
+      const target = Math.min(Math.max(-top / (height - window.innerHeight), 0), 1);
+      const dt = last ? Math.min(now - last, 64) : 16;
+      const gap = target - shown;
+      const done = shown < 0 || instant.matches || Math.abs(gap) < 0.001;
+      shown = done ? target : shown + gap * (1 - Math.exp(-dt / 90));
+      section.style.setProperty("--p", shown.toFixed(4));
+      last = done ? 0 : now;
+      raf = done ? 0 : requestAnimationFrame(tick);
+    };
+    const wake = () => {
+      if (!raf) raf = requestAnimationFrame(tick);
     };
 
-    const onScroll = () => {
-      if (!raf) raf = requestAnimationFrame(update);
-    };
-
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
+    wake();
+    window.addEventListener("scroll", wake, { passive: true });
+    window.addEventListener("resize", wake);
     return () => {
       cancelAnimationFrame(raf);
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
+      window.removeEventListener("scroll", wake);
+      window.removeEventListener("resize", wake);
     };
   }, []);
 

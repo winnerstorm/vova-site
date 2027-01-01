@@ -154,8 +154,21 @@ svg {
   padding: calc(var(--header-h) + 32px) var(--gutter) 64px;
   border-top: 1px solid var(--line);
 }
-.section--home {
+.section--home,
+.section--work {
   border-top: 0;
+}
+/* Слово WORK уже показал первый экран: заголовок остаётся для поиска и скринридеров */
+.section--work .section__title {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.section--work .works {
+  margin-top: 0;
 }
 
 .section__title {
@@ -319,13 +332,13 @@ svg {
   text-decoration: underline;
 }
 
-/* ---------- Hero: манифест → видео ---------- */
+/* ---------- Hero: манифест → WORK → карусель ---------- */
 .hero {
   --p: 0; /* прогресс скролла 0..1, пишет HeroScroll */
   --hero-ink: #e5e3dc;
   --hero-size: clamp(34px, 9.6vw, 150px);
   position: relative;
-  height: 250svh; /* 100svh экран + 150svh прокрутки: раскрытие видео и пауза на нём */
+  height: 200svh; /* 100svh экран + 100svh прокрутки: манифест уходит, поднимается WORK */
   padding: 0;
   border-top: 0;
 }
@@ -335,13 +348,16 @@ svg {
   top: 0;
   height: 100svh;
   overflow: hidden;
-  background: #0a0a0a;
+  background: var(--bg);
 }
 
 /* Портрет под манифестом: затемнён, чтобы читались текст и меню, книзу уходит в фон */
 .hero__photo {
   position: absolute;
   inset: 0;
+  opacity: calc(1 - var(--p) * 0.7);
+  transform: scale(calc(1 + var(--p) * 0.08));
+  transform-origin: 50% 20%;
 }
 .hero__photo img {
   display: block;
@@ -356,10 +372,11 @@ svg {
   position: absolute;
   inset: 0;
   background: linear-gradient(
-    rgb(10 10 10 / 0.75),
-    rgb(10 10 10 / 0.1) 30%,
+    rgb(10 10 10 / 0.9),
+    rgb(10 10 10 / 0.8) var(--header-h),
+    rgb(10 10 10 / 0.1) 20%,
     rgb(10 10 10 / 0.35) 65%,
-    #0a0a0a
+    var(--bg)
   );
 }
 
@@ -375,40 +392,6 @@ svg {
   }
 }
 
-/* Видео раскрывается из центра на весь экран */
-.hero__video {
-  position: absolute;
-  inset: 0;
-  clip-path: inset(
-    calc((1 - var(--p)) * 50%) calc((1 - var(--p)) * 50%) round calc((1 - var(--p)) * 32px)
-  );
-  will-change: clip-path;
-}
-/* Кольцо вместо шоурила (HeroOrb). Градиент — фолбэк без WebGL */
-.hero__orb {
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(
-    circle at 60% 50%,
-    #0d0704 0,
-    #280b04 9vmin,
-    #ff4a1c 27vmin,
-    #3a1209 40vmin,
-    #0c0c0b 56vmin
-  );
-}
-.hero__orb canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-.hero__video video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transform: scale(calc(1.15 - var(--p) * 0.15));
-}
-
 /* Манифест */
 .hero__text {
   position: absolute;
@@ -416,9 +399,37 @@ svg {
   display: grid;
   place-items: center;
   padding: var(--header-h) var(--gutter);
-  opacity: calc(1 - var(--p) * 1.6);
-  transform: scale(calc(1 + var(--p) * 0.12));
+  opacity: calc(1 - var(--p) * 2.4);
+  transform: translateY(calc(var(--p) * -30svh));
   pointer-events: none;
+}
+
+/* Огромное WORK: буквы по очереди выезжают из-под нижнего края своей маски */
+.hero__next {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  justify-content: center;
+  font-family: var(--font-hero), Georgia, serif;
+  font-weight: 500;
+  font-variation-settings:
+    "opsz" 1200,
+    "wdth" 87.5;
+  font-size: min(calc(138vw / var(--n)), 62svh);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--hero-ink);
+  pointer-events: none;
+}
+.hero__letter {
+  overflow: hidden;
+  padding: 0.06em 0.02em 0.04em;
+}
+.hero__letter > span {
+  /* Своя доля прокрутки у каждой буквы, затем замедление к концу */
+  --t: clamp(0, (var(--p) - 0.22 - var(--i) * 0.09) / 0.36, 1);
+  display: block;
+  transform: translateY(calc((1 - var(--t)) * (1 - var(--t)) * 112%));
 }
 
 .hero__manifesto {

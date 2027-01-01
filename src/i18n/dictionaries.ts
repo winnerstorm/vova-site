@@ -20,7 +20,6 @@ export type Dictionary = {
   hero: {
     /** Манифест первого экрана, построчно */
     lines: HeroLine[];
-    videoLabel: string;
   };
   site: {
     tagline: string;
@@ -71,7 +70,6 @@ const ru: Dictionary = {
       ["Я делаю так, чтобы"],
       ["это звучало как ", { accent: "запись" }, "."],
     ],
-    videoLabel: "Видео-презентация Winnerstorm",
   },
   site: {
     tagline: "Вокальный продюсер · Сведение · Музыка к картинке",
@@ -188,7 +186,6 @@ const en: Dictionary = {
       ["I make it sound"],
       ["like a ", { accent: "record" }, "."],
     ],
-    videoLabel: "Winnerstorm — video presentation",
   },
   site: {
     tagline: "Vocal producer · Mixing · Music for picture",
