@@ -643,16 +643,10 @@ svg {
 }
 
 /* ---------- Секция «Видео» ---------- */
-/* Лента видео: крупный ролик в центре, соседи выглядывают */
 .videos {
   display: grid;
   gap: 48px 4px;
   margin: 40px calc(var(--gutter) * -1) 0;
-}
-@media (min-width: 900px) {
-  .videos {
-    grid-template-columns: 1fr 1fr;
-  }
 }
 .videos__col {
   min-width: 0;
@@ -776,10 +770,11 @@ svg {
 }
 .vmosaic {
   --gap: 4px;
+  --w: 100cqw; /* ширина, которую занимают ряды */
   --row: max(150px, 18cqw);
   --info: 190px;
   --open: 2.6; /* во сколько раз раскрытая шире соседней */
-  --poster: calc((100cqw - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
+  --poster: calc((var(--w) - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
 }
 .vtiles {
   height: var(--row);
@@ -803,26 +798,52 @@ svg {
   height: var(--poster);
   aspect-ratio: auto;
 }
-/* Компьютер: справа два ролика друг над другом, высотой ровно как три ряда слева, —
-   мозаика закрывает весь экран без пустого угла */
+.vtiles-merge {
+  display: contents;
+}
+/* Компьютер: музыка — слева мозаика, справа во всю её высоту главный ролик;
+   кино и игры ниже, одним рядом во всю ширину */
 @media (min-width: 900px) {
-  .videos__col--picture .vtiles {
-    flex-direction: column;
-    height: calc(var(--poster) + var(--info) + (var(--row) + var(--gap)) * 3);
+  .vmosaic--lead {
+    --w: calc((100cqw - var(--gap)) / 2);
+    --row: max(150px, 9cqw);
+    position: relative;
+    width: var(--w);
   }
-  .videos__col--picture .vtile.is-open {
-    --info: 124px;
+  .vtiles-merge {
+    display: flex;
+    gap: var(--gap);
+    height: var(--row);
+    transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .videos__col--picture .vtile.is-open .video-card__frame {
+  .vtiles-merge .vtiles {
+    display: contents;
+  }
+  .vtiles-merge:has(.is-open:not(.vtile--lead)) {
+    height: calc(var(--poster) + var(--info));
+  }
+  .vtile--lead {
+    position: absolute;
+    inset: 0 auto 0 calc(100% + var(--gap));
+    width: 100%;
+  }
+  .vtile--lead.is-open .video-card__frame {
     position: absolute;
     inset: 0 0 var(--info);
     height: auto;
   }
-  .videos__col--picture .vtile.is-open .vtile__info {
+  .vtile--lead.is-open .vtile__info {
     position: absolute;
     inset: auto 0 0;
     align-content: start;
     height: var(--info);
+  }
+  .vtile--lead,
+  .videos__col--picture .vmosaic {
+    --info: 132px;
+  }
+  .videos__col--picture .vmosaic {
+    --open: 1.6;
   }
 }
 /* Телефон: плотнее */
@@ -845,6 +866,7 @@ svg {
 }
 @media (prefers-reduced-motion: reduce) {
   .vtiles,
+  .vtiles-merge,
   .vtile,
   .vtile.is-open {
     transition: none;

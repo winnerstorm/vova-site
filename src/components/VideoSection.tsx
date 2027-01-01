@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { VideoTiles } from "./VideoTiles";
 
 /**
- * Секция «Видео»: мозаика от края до края экрана, слева музыка, справа кино и игры.
+ * Секция «Видео»: мозаики от края до края экрана, сверху музыка, под ней кино и игры.
  * Каждый ролик ведёт и на страницу кейса.
  */
 export function VideoSection({ locale }: { locale: Locale }) {
@@ -17,6 +17,7 @@ export function VideoSection({ locale }: { locale: Locale }) {
           <h3 className="videos__title">{t.ui.videoGroups[g.key]}</h3>
           <VideoTiles
             label={t.ui.watchVideo}
+            lead={g.lead}
             tiles={g.cases.map((c) => ({
               slug: c.slug,
               video: c.video,

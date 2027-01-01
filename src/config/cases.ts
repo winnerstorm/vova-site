@@ -244,6 +244,8 @@ export const videoGroups = (
   [
     {
       key: "music",
+      // На компьютере — крупно, на всю правую половину
+      lead: "everthe8-run",
       slugs: [
         "maraa-gave-it-my-all",
         "everthe8-run",
@@ -256,11 +258,13 @@ export const videoGroups = (
     },
     {
       key: "picture",
+      lead: undefined,
       slugs: ["indie-game-pitch-trailer-score", "observation"],
     },
   ] as const
 ).map((g) => ({
   key: g.key,
+  lead: g.lead,
   cases: g.slugs.flatMap((slug) => videoCases.filter((c) => c.slug === slug)),
 }));
 export const carouselCases = cases.filter((c) => !isVideoCase(c) && !c.unlisted);
