@@ -770,20 +770,21 @@ svg {
 }
 .vmosaic {
   --gap: 4px;
-  --w: 100cqw; /* ширина, которую занимают ряды */
   --row: max(150px, 18cqw);
   --info: 190px;
   --open: 2.6; /* во сколько раз раскрытая шире соседней */
-  --poster: calc((var(--w) - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
+  --poster: calc((100cqw - var(--gap)) * var(--open) / (var(--open) + 1) * 9 / 16);
 }
 .vtiles {
   height: var(--row);
   transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
 }
 /* Закрытые ряды делятся неровно */
-.vtiles:not(:has(.is-open)):nth-child(odd) .vtile:first-child,
-.vtiles:not(:has(.is-open)):nth-child(even) .vtile:last-child {
-  flex-grow: 1.6;
+@media (max-width: 899px) {
+  .vtiles:not(:has(.is-open)):nth-child(odd) .vtile:first-child,
+  .vtiles:not(:has(.is-open)):nth-child(even) .vtile:last-child {
+    flex-grow: 1.6;
+  }
 }
 .vtiles:has(.is-open) {
   height: calc(var(--poster) + var(--info));
@@ -801,14 +802,17 @@ svg {
 .vtiles-merge {
   display: contents;
 }
-/* Компьютер: музыка — слева мозаика, справа во всю её высоту главный ролик;
-   кино и игры ниже, одним рядом во всю ширину */
+/* Компьютер: ряды во всю ширину экрана, музыка — три и четыре ролика, кино и игры — два.
+   Раскрытая плитка шире соседних меньше чем вдвое, чтобы они не превращались в щели */
 @media (min-width: 900px) {
-  .vmosaic--lead {
-    --w: calc((100cqw - var(--gap)) / 2);
-    --row: max(150px, 9cqw);
-    position: relative;
-    width: var(--w);
+  .vmosaic {
+    --open: 1.9;
+    --poster: calc(100cqw * var(--open) / (var(--open) + 2) * 9 / 16);
+  }
+  .videos__col--picture .vmosaic {
+    --info: 132px;
+    --open: 1.6;
+    --poster: calc(100cqw * var(--open) / (var(--open) + 1) * 9 / 16);
   }
   .vtiles-merge {
     display: flex;
@@ -816,34 +820,11 @@ svg {
     height: var(--row);
     transition: height 0.55s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .vtiles-merge .vtiles {
-    display: contents;
-  }
-  .vtiles-merge:has(.is-open:not(.vtile--lead)) {
+  .vtiles-merge:has(.is-open) {
     height: calc(var(--poster) + var(--info));
   }
-  .vtile--lead {
-    position: absolute;
-    inset: 0 auto 0 calc(100% + var(--gap));
-    width: 100%;
-  }
-  .vtile--lead.is-open .video-card__frame {
-    position: absolute;
-    inset: 0 0 var(--info);
-    height: auto;
-  }
-  .vtile--lead.is-open .vtile__info {
-    position: absolute;
-    inset: auto 0 0;
-    align-content: start;
-    height: var(--info);
-  }
-  .vtile--lead,
-  .videos__col--picture .vmosaic {
-    --info: 132px;
-  }
-  .videos__col--picture .vmosaic {
-    --open: 1.6;
+  .vtiles-merge .vtiles {
+    display: contents;
   }
 }
 /* Телефон: плотнее */

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { CaseVideo } from "@/config/cases";
 import { VideoCard } from "./VideoCard";
 
@@ -18,37 +18,14 @@ export type VideoTile = {
 
 /** Та же граница, что у телефонной раскладки в globals.css */
 const PHONE = "(max-width: 640px)";
-/** С этой ширины главный ролик стоит отдельно, справа от мозаики */
-const WIDE = "(min-width: 900px)";
-
-const onWide = (notify: () => void) => {
-  const query = matchMedia(WIDE);
-  query.addEventListener("change", notify);
-  return () => query.removeEventListener("change", notify);
-};
-
 /**
  * Ролики мозаикой, по две плитки в ряд (при нечётном числе первая — одна). Одна всегда раскрыта в светлую карточку, соседние
  * ужимаются; высота мозаики постоянна. Текст появляется построчно, играет только раскрытая.
  * Компьютер: раскрывается плитка под курсором.
- * Главный ролик (lead) на компьютере раскрыт всегда, на телефоне он обычная плитка.
+ * На компьютере каждые два ряда сливаются в один, от края до края экрана (.vtiles-merge).
  * Телефон: плитки раскрываются по очереди, пока мозаика едет по экрану, или по тапу.
  */
-export function VideoTiles({
-  tiles,
-  label,
-  lead,
-}: {
-  tiles: VideoTile[];
-  label: string;
-  /** slug главного ролика; стоит вторым, число роликов нечётное */
-  lead?: string;
-}) {
-  const wide = useSyncExternalStore(
-    onWide,
-    () => matchMedia(WIDE).matches,
-    () => false,
-  );
+export function VideoTiles({ tiles, label }: { tiles: VideoTile[]; label: string }) {
   const [active, setActive] = useState<string | undefined>(tiles[0]?.slug);
   const mosaic = useRef<HTMLDivElement>(null);
   /** Плитку выбрали тапом: прокрутка её не меняет, пока мозаика не уйдёт с экрана */
@@ -96,13 +73,12 @@ export function VideoTiles({
   const grid = rows.map((row) => (
     <div key={row[0].slug} className="vtiles">
       {row.map((tile) => {
-        const isLead = tile.slug === lead;
-        const isOpen = tile.slug === active || (isLead && wide);
+        const isOpen = tile.slug === active;
         return (
           <article
             key={tile.slug}
             data-slug={tile.slug}
-            className={`video-card vtile${isLead ? " vtile--lead" : ""}${isOpen ? " is-open" : ""}`}
+            className={isOpen ? "video-card vtile is-open" : "video-card vtile"}
             // Пока ролик играет, наведение ничего не переключает — плитка не уезжает из-под него
             onPointerEnter={(e) => {
               if (e.pointerType !== "mouse" || isOpen) return;
@@ -146,15 +122,13 @@ export function VideoTiles({
   ));
 
   return (
-    <div ref={mosaic} className={lead ? "vmosaic vmosaic--lead" : "vmosaic"}>
-      {lead ? (
-        <>
-          {/* На компьютере два первых ряда сливаются в один: главный ролик из них уходит вправо */}
-          <div className="vtiles-merge">{grid.slice(0, 2)}</div>
-          {grid.slice(2)}
-        </>
-      ) : (
-        grid
+    <div ref={mosaic} className="vmosaic">
+      {grid.map((_, i) =>
+        i % 2 ? null : (
+          <div key={i} className="vtiles-merge">
+            {grid.slice(i, i + 2)}
+          </div>
+        ),
       )}
     </div>
   );

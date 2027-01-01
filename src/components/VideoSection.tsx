@@ -17,7 +17,6 @@ export function VideoSection({ locale }: { locale: Locale }) {
           <h3 className="videos__title">{t.ui.videoGroups[g.key]}</h3>
           <VideoTiles
             label={t.ui.watchVideo}
-            lead={g.lead}
             tiles={g.cases.map((c) => ({
               slug: c.slug,
               video: c.video,
